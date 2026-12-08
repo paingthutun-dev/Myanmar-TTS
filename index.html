@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>မြန်မာ TTS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,66 +14,88 @@
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       * { box-sizing: border-box; }
       :root{
-        color-scheme: light dark;
-        --bg:#F7F6FA; --surface:#FFFFFF; --surface2:#F4F1FB; --surface3:#FBFAFD;
+        color-scheme: light;
+        --bg:#F7F5FC; --surface:#FFFFFF; --surface2:#F4F1FB; --surface3:#FBFAFD;
         --line:#E6E1F2; --line2:#CFC4EA;
-        --text:#211D33; --muted:#655F78; --muted2:#8B86A0;
+        --text:#221C3A; --muted:#655F78; --muted2:#8B86A0;
         --purple:#7C3AED; --purple-deep:#6D28D9; --purple-ink:#5B21B6;
         --purple-soft:#EFE9FE; --purple-softer:#F6F2FF;
         --btn:#7C3AED; --btn-deep:#6D28D9;
         --green:#16A34A; --amber:#B45309;
         --link:#6D28D9;
-        --shadow:0 1px 3px rgba(76,29,149,.06), 0 4px 14px rgba(76,29,149,.04);
+        --shadow:0 1px 3px rgba(76,29,149,.06), 0 6px 18px rgba(76,29,149,.05);
         --radius:18px;
       }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#120E1D; --surface:#1C1730; --surface2:#251E40; --surface3:#171226;
-          --line:#322A52; --line2:#4A3E75;
-          --text:#F2EFFA; --muted:#B4ADD0; --muted2:#8E87AC;
-          --purple:#A78BFA; --purple-deep:#8B5CF6; --purple-ink:#C4B5FD;
-          --purple-soft:#2E2456; --purple-softer:#241C44;
-          --btn:#7C3AED; --btn-deep:#6D28D9;
-          --green:#4ADE80; --amber:#FBBF24;
-          --link:#C4B5FD;
-          --shadow:none;
-        }
-      }
-      html{ -webkit-text-size-adjust:100%; }
+      html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
       body{
         margin:0; background:var(--bg); color:var(--text);
         font-family:"Noto Sans Myanmar", system-ui, -apple-system, "Segoe UI", sans-serif;
         line-height:1.75; font-size:16px;
       }
-      .wrap{ max-width:1240px; margin:0 auto; padding:22px 18px 64px; }
-
-      /* ---------- tabs ---------- */
-      .tabs{
-        display:flex; gap:6px; background:var(--surface2); border:1px solid var(--line);
-        border-radius:14px; padding:5px; margin-bottom:24px;
-      }
-      .tab{
-        flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px;
-        border:0; border-radius:10px; background:transparent; color:var(--muted);
-        font:inherit; font-weight:700; font-size:15px; padding:10px 6px; cursor:pointer; min-height:48px;
-      }
-      .tab svg{ flex:none; }
-      .tab[aria-selected="true"]{ background:var(--btn); color:#fff; }
       .tab:focus-visible, button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible{ outline:2px solid var(--purple); outline-offset:2px; }
+      .hidden{ display:none !important; }
 
-      h1{ font-size:clamp(24px,6vw,32px); line-height:1.45; margin:0 0 8px; font-weight:800; letter-spacing:.2px; }
-      h1 .hl{ color:var(--purple); }
+      /* ---------- app layout: sidebar + main ---------- */
+      .layout{ display:flex; align-items:stretch; min-height:100vh; }
+
+      .sidebar{
+        width:274px; flex:none; position:sticky; top:0; height:100vh; height:100dvh;
+        background:linear-gradient(178deg,#37146E 0%, #2A0C56 58%, #1E0640 100%);
+        color:#EFEAFB; padding:30px 22px 24px; display:flex; flex-direction:column; gap:28px;
+        overflow-y:auto;
+      }
+      .side-brand{ display:flex; flex-direction:column; gap:10px; }
+      .side-logo{ color:#C4B5FD; line-height:0; }
+      .side-name{ font-size:25px; font-weight:800; line-height:1.35; margin:0; color:#fff; }
+      .side-sub{ margin:0; color:#B9A8E8; font-size:14px; line-height:1.5; }
+      .side-nav{ display:flex; flex-direction:column; gap:6px; }
+      .side-link{
+        display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:12px;
+        color:#DCD2F7; text-decoration:none; font-weight:600; font-size:15.5px; line-height:1.5;
+      }
+      .side-link svg{ flex:none; opacity:.85; }
+      .side-link:hover{ background:rgba(255,255,255,.08); color:#fff; }
+      .side-link.active{ background:var(--purple); color:#fff; box-shadow:0 6px 16px rgba(124,58,237,.45); }
+      .side-link.active svg{ opacity:1; }
+      .side-promo{
+        margin-top:auto; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13);
+        border-radius:16px; padding:18px 18px 15px;
+      }
+      .side-promo .promo-wave{ color:#A78BFA; line-height:0; margin-bottom:10px; }
+      .side-promo h3{ margin:0 0 6px; font-size:19px; line-height:1.45; font-weight:800; color:#fff; }
+      .side-promo p{ margin:0; color:#FACC15; font-weight:700; font-size:14.5px; }
+
+      .main{ flex:1; min-width:0; padding:26px 30px 70px; }
+      .main-inner{ max-width:1040px; margin:0 auto; }
+      #home, #panelStt, #downloadZone, #aboutCard{ scroll-margin-top:16px; }
+
+      /* ---------- banner ---------- */
+      .banner{
+        position:relative; overflow:hidden; border:1px solid var(--line); border-radius:22px;
+        background:linear-gradient(118deg,#EFE9FE 0%, #F7F3FF 55%, #E9E1FD 100%);
+        padding:30px 32px 26px; margin-bottom:20px; display:flex; gap:24px; align-items:center;
+      }
+      .banner-text{ flex:1; min-width:0; }
+      .banner-title{ font-size:clamp(30px,4.4vw,44px); line-height:1.25; margin:0 0 6px; font-weight:800; color:#2A1656; letter-spacing:.2px; }
+      .banner-sub{ margin:0 0 10px; font-size:clamp(16px,2.4vw,19px); font-weight:700; color:var(--purple-ink); line-height:1.6; }
       .lede{ color:var(--muted); margin:0 0 14px; font-size:15px; }
       .lede strong{ color:var(--text); }
-
-      .pills{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+      .banner-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+      .pills{ display:flex; flex-wrap:wrap; gap:8px; margin:0; }
       .pill{
-        font-size:13px; color:var(--text); background:var(--surface); border:1px solid var(--line);
+        font-size:13px; color:var(--text); background:rgba(255,255,255,.75); border:1px solid var(--line);
         border-radius:999px; padding:5px 12px; line-height:1.5;
       }
       .pill b{ color:var(--green); font-weight:700; margin-right:4px; }
+      .badge{
+        display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+        background:#fff; color:var(--purple-ink); border:1px solid var(--line2);
+        border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:700; line-height:1.5;
+      }
+      .badge-dot{ width:8px; height:8px; border-radius:50%; background:var(--green); flex:none; }
+      .banner-art{ flex:none; line-height:0; }
 
-      /* ---------- cards & section heads ---------- */
+      /* ---------- cards ---------- */
       .card{
         background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
         box-shadow:var(--shadow);
@@ -86,6 +108,11 @@
       .card a{ color:var(--link); word-break:break-all; }
       .card strong{ color:var(--text); }
 
+      .panel-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:20px;
+        box-shadow:var(--shadow); padding:22px; margin-bottom:18px;
+      }
+
       .sec-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
       .step-num{
         width:30px; height:30px; border-radius:50%; background:var(--btn); color:#fff; flex:none;
@@ -94,8 +121,36 @@
       .sec-head h2{ font-size:17px; margin:0; font-weight:700; }
       .sec-head .sec-sub{ margin-left:auto; color:var(--muted2); font-size:13px; text-align:right; }
 
+      /* ---------- control row (Language / Voice / Speed / အသံထွက်) ---------- */
+      .controls{ display:grid; grid-template-columns:.82fr 1.55fr 1fr 1fr; align-items:start; padding-bottom:20px; border-bottom:1px solid var(--line); }
+      .ctrl{ padding:2px 18px; min-width:0; }
+      .ctrl:first-child{ padding-left:0; }
+      .ctrl:last-child{ padding-right:0; }
+      .ctrl + .ctrl{ border-left:1px solid var(--line); }
+      .ctrl-head{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; margin:0 0 11px; color:var(--text); line-height:1.5; }
+      .ctrl-head svg{ color:var(--purple); flex:none; }
+      label.ctrl-head{ cursor:pointer; }
+
+      .lang-box{
+        border:1px solid var(--line2); border-radius:12px; background:var(--surface3);
+        padding:9px 13px; font-weight:700; font-size:15.5px; line-height:1.55;
+      }
+      .lang-note{ color:var(--muted); font-size:12.5px; margin:8px 0 0; line-height:1.6; }
+
+      .speed-stack{ display:flex; align-items:center; gap:10px; }
+      .speed-val{ font-weight:800; font-size:15px; min-width:42px; text-align:right; font-variant-numeric:tabular-nums; }
+      input[type="range"]{ flex:1; accent-color:var(--purple); height:36px; cursor:pointer; min-width:0; }
+      .speed-note{ color:var(--muted); font-size:12.5px; margin:2px 0 0; line-height:1.6; }
+
+      /* ---------- text box ---------- */
+      .text-head{ display:flex; align-items:center; gap:12px; margin:20px 0 12px; }
+      .text-head h2{ font-size:17px; margin:0; font-weight:700; display:flex; align-items:center; gap:9px; }
+      .text-head h2 svg{ color:var(--purple); flex:none; }
+      .char-count{ margin-left:auto; color:var(--muted); font-size:14px; white-space:nowrap; }
+      .char-count b{ color:var(--text); }
+
       textarea{
-        width:100%; min-height:190px; resize:vertical; background:var(--surface3); color:var(--text);
+        width:100%; min-height:180px; resize:vertical; background:var(--surface3); color:var(--text);
         border:1px solid var(--line); border-radius:12px; padding:14px; font:inherit; font-size:16.5px; line-height:1.9;
       }
       textarea::placeholder{ color:var(--muted2); }
@@ -109,25 +164,20 @@
       }
       .tool-btn:active{ background:var(--purple-soft); }
       .tool-btn svg{ flex:none; }
-      .char-count{ margin-left:auto; color:var(--muted); font-size:14px; }
-      .char-count b{ color:var(--text); }
-
-      .speed-row{ display:flex; align-items:center; gap:12px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
-      .speed-row label{ font-size:14.5px; font-weight:600; white-space:nowrap; }
-      .speed-val{ font-weight:800; font-size:15px; min-width:42px; text-align:right; font-variant-numeric:tabular-nums; }
-      input[type="range"]{ flex:1; accent-color:var(--purple); height:36px; cursor:pointer; }
+      a.tool-btn{ text-decoration:none; }
       .hint{ color:var(--muted2); font-size:13px; margin:10px 0 0; line-height:1.8; }
       .hint code{ background:var(--surface2); border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-family:inherit; color:var(--purple-ink); font-weight:600; }
 
-      details.fix{ margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
-      details.fix summary{ cursor:pointer; font-weight:700; font-size:15px; min-height:40px; display:flex; align-items:center; gap:8px; list-style:none; }
+      /* ---------- pronunciation fixes ---------- */
+      details.fix{ margin:0; }
+      details.fix summary{ cursor:pointer; font-weight:700; font-size:14.5px; min-height:40px; display:flex; align-items:center; gap:8px; list-style:none; color:var(--purple-ink); }
       details.fix summary::-webkit-details-marker{ display:none; }
       details.fix summary::before{ content:"▸"; color:var(--purple); }
       details.fix[open ] summary::before{ content:"▾"; }
       .fix-form{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
       .fix-form input{
-        flex:1 1 130px; background:var(--surface3); border:1px solid var(--line); border-radius:10px;
-        color:var(--text); font:inherit; font-size:15px; padding:9px 12px; min-height:44px;
+        flex:1 1 120px; background:var(--surface3); border:1px solid var(--line); border-radius:10px;
+        color:var(--text); font:inherit; font-size:15px; padding:9px 12px; min-height:44px; min-width:0;
       }
       .fix-list{ margin-top:10px; display:flex; flex-direction:column; gap:6px; }
       .fix-item{
@@ -141,16 +191,16 @@
       }
 
       /* ---------- voices ---------- */
-      .voice-cat{ color:var(--muted); font-size:13.5px; font-weight:700; margin:16px 0 8px; }
+      .voice-cat{ color:var(--muted); font-size:13px; font-weight:700; margin:12px 0 7px; }
       .voice-cat:first-child{ margin-top:0; }
-      .voice-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+      .voice-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
       .voice{
         position:relative; text-align:left; background:var(--surface); border:1.5px solid var(--line);
-        border-radius:13px; padding:11px 12px 10px 14px; cursor:pointer; color:var(--text); font:inherit;
-        min-height:64px; width:100%;
+        border-radius:12px; padding:9px 10px 8px 12px; cursor:pointer; color:var(--text); font:inherit;
+        min-height:58px; width:100%;
       }
-      .voice .vname{ display:block; font-weight:700; font-size:15.5px; line-height:1.5; }
-      .voice .vdesc{ display:block; color:var(--muted); font-size:12.5px; line-height:1.5; }
+      .voice .vname{ display:block; font-weight:700; font-size:15px; line-height:1.5; }
+      .voice .vdesc{ display:block; color:var(--muted); font-size:12px; line-height:1.5; }
       .voice .play{
         position:absolute; left:10px; top:50%; transform:translateY(-50%);
         width:28px; height:28px; border-radius:50%; background:var(--surface2); color:var(--muted);
@@ -158,20 +208,28 @@
       }
       .voice[aria-pressed="true"]{ border-color:var(--purple); background:var(--purple-softer); }
       .voice[aria-pressed="true"] .play{ background:var(--btn); color:#fff; }
-      .voice .dl{ position:absolute; right:9px; top:9px; color:var(--muted2); font-size:12px; }
+      .voice .dl{ position:absolute; right:8px; top:7px; color:var(--muted2); font-size:11px; }
 
       .model-note{ color:var(--amber); font-size:13.5px; margin:14px 0 0; line-height:1.8; }
 
-      .big-btn{
-        width:100%; background:var(--btn); color:#fff; border:0; border-radius:13px;
-        font:inherit; font-size:18px; font-weight:800; padding:15px; cursor:pointer; min-height:58px;
+      /* ---------- action button row ---------- */
+      .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+      .act-btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:9px;
+        border-radius:13px; padding:12px 20px; font:inherit; font-size:16px; font-weight:700;
+        cursor:pointer; min-height:54px; text-decoration:none; line-height:1.4;
       }
-      .big-btn:hover{ background:var(--btn-deep); }
-      .big-btn:disabled{ opacity:.55; cursor:wait; }
-      .big-btn.stop{ background:var(--surface2); color:var(--text); border:1px solid var(--line2); }
+      .act-btn svg{ flex:none; }
+      .act-btn.play{ background:var(--btn); color:#fff; border:1.5px solid var(--btn); padding-left:26px; padding-right:26px; }
+      .act-btn.play:hover{ background:var(--btn-deep); border-color:var(--btn-deep); }
+      .act-btn.play:disabled{ opacity:.55; cursor:wait; }
+      .act-btn.play.stop{ background:var(--purple-soft); color:var(--purple-ink); border-color:var(--line2); }
+      .act-btn.outline{ background:var(--purple-softer); color:var(--purple-ink); border:1.5px solid var(--line2); }
+      .act-btn.outline:hover{ background:var(--purple-soft); }
+      .act-btn.outline:active{ background:var(--purple-soft); }
 
       .status{
-        margin-top:12px; background:var(--surface2); border:1px solid var(--line); border-radius:12px;
+        margin-top:14px; background:var(--surface2); border:1px solid var(--line); border-radius:12px;
         padding:11px 14px; font-size:14px; color:var(--muted); display:none; line-height:1.8;
       }
       .status.show{ display:block; }
@@ -179,18 +237,39 @@
       .status .dot{ display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--green); margin-right:7px; vertical-align:1px; }
       .status.speaking .dot{ background:var(--purple); animation:pulse 1s infinite; }
       @keyframes pulse{ 50%{ opacity:.35; } }
-      @media (prefers-reduced-motion: reduce){ .status.speaking .dot{ animation:none; } .mic-btn.rec{ animation:none; } }
-      .progress-track{ height:6px; background:var(--surface2); border-radius:99px; margin-top:9px; overflow:hidden; display:none; }
+      @media (prefers-reduced-motion: reduce){ .status.speaking .dot{ animation:none; } .mic-btn.rec{ animation:none; } html{ scroll-behavior:auto; } }
+      .progress-track{ height:7px; background:var(--surface2); border-radius:99px; margin-top:10px; overflow:hidden; display:none; }
       .progress-track.show{ display:block; }
       .progress-bar{ height:100%; width:0%; background:var(--purple); border-radius:99px; transition:width .3s; }
 
       .result-actions{ display:none; gap:8px; flex-wrap:wrap; margin-top:12px; }
       .result-actions.show{ display:flex; }
-      a.tool-btn{ text-decoration:none; }
       .audio-player{ width:100%; margin-top:12px; display:none; }
       .audio-player.show{ display:block; }
 
-      /* ---------- STT ---------- */
+      /* ---------- feature strip ---------- */
+      .features{
+        background:var(--purple-soft); border:1px solid var(--line); border-radius:18px;
+        display:grid; grid-template-columns:repeat(4,1fr); padding:18px 10px; margin-bottom:18px;
+      }
+      .feat{ display:flex; align-items:center; justify-content:center; gap:11px; padding:4px 12px; text-align:left; }
+      .feat + .feat{ border-left:1px solid var(--line2); }
+      .feat svg{ color:var(--purple); flex:none; }
+      .feat b{ display:block; font-size:14.5px; line-height:1.5; }
+      .feat span{ display:block; color:var(--muted); font-size:12.5px; line-height:1.5; }
+
+      /* ---------- headings / STT ---------- */
+      h1{ font-size:clamp(24px,6vw,32px); line-height:1.45; margin:0 0 8px; font-weight:800; letter-spacing:.2px; }
+      h1 .hl{ color:var(--purple); }
+      #panelStt{ margin-top:26px; padding-top:28px; border-top:1px solid var(--line); }
+      #panelStt .pills{ margin:0 0 16px; }
+      #panelStt .pill{ background:var(--surface); }
+      .stt-grid{ display:grid; gap:16px; margin-bottom:16px; }
+      .stt-grid .card{ margin-bottom:0; }
+      @media (min-width:900px){
+        .stt-grid{ grid-template-columns:1fr 1.15fr; }
+        .panel-transcript textarea{ min-height:300px; }
+      }
       .mic-zone{ text-align:center; padding:8px 0 2px; }
       .mic-btn{
         width:92px; height:92px; border-radius:50%; border:0; background:var(--btn); color:#fff;
@@ -198,6 +277,7 @@
         display:inline-flex; align-items:center; justify-content:center;
       }
       .mic-btn.rec{ animation:pulse 1.2s infinite; background:var(--purple-deep); }
+      .mic-btn:disabled{ opacity:.55; cursor:wait; }
       .mic-state{ color:var(--muted); font-size:14px; margin-top:14px; min-height:26px; }
       .steps{ counter-reset:step; margin:0; padding:0; list-style:none; }
       .steps li{ color:var(--muted); font-size:14.5px; margin-bottom:10px; padding-left:34px; position:relative; }
@@ -207,6 +287,10 @@
         color:var(--purple-ink); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;
       }
       .steps strong{ color:var(--text); }
+      .or-row{ display:flex; align-items:center; gap:12px; color:var(--muted2); font-size:13px; margin:18px 0 12px; }
+      .or-row::before, .or-row::after{ content:""; flex:1; border-top:1px solid var(--line); }
+      .center-note{ text-align:center; color:var(--muted); font-size:14px; }
+      .center-note svg{ vertical-align:-3px; margin-right:4px; }
 
       .toast{
         position:fixed; left:50%; bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
@@ -215,63 +299,89 @@
         transition:opacity .25s, transform .25s; z-index:50; max-width:92vw; text-align:center; line-height:1.6;
       }
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
-      .or-row{ display:flex; align-items:center; gap:12px; color:var(--muted2); font-size:13px; margin:18px 0 12px; }
-      .or-row::before, .or-row::after{ content:""; flex:1; border-top:1px solid var(--line); }
-      .mic-btn:disabled{ opacity:.55; cursor:wait; }
-      .hidden{ display:none !important; }
-      .center-note{ text-align:center; color:var(--muted); font-size:14px; }
-      .center-note svg{ vertical-align:-3px; margin-right:4px; }
 
-      /* ---------- studio layout ---------- */
-      .studio-head{
-        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-        box-shadow:var(--shadow); padding:22px 22px 16px; margin-bottom:16px;
+      /* ---------- responsive ---------- */
+      @media (max-width:1180px){
+        .controls{ grid-template-columns:1fr 1fr; row-gap:22px; }
+        .ctrl:nth-child(3){ border-left:0; padding-left:0; }
       }
-      .sh-row{ display:flex; align-items:flex-start; gap:12px 16px; flex-wrap:wrap; }
-      .sh-brand{ display:flex; align-items:center; gap:14px; min-width:0; }
-      .sh-mark{
-        width:52px; height:52px; border-radius:14px; background:var(--btn); color:#fff; flex:none;
-        display:flex; align-items:center; justify-content:center;
+      @media (max-width:880px){
+        .layout{ flex-direction:column; }
+        .sidebar{
+          width:auto; height:auto; position:static; padding:18px 16px 14px; gap:14px; overflow:visible;
+        }
+        .side-brand{ flex-direction:row; align-items:center; gap:12px; }
+        .side-name{ font-size:21px; }
+        .side-sub{ font-size:13px; }
+        .side-nav{ flex-direction:row; flex-wrap:wrap; gap:6px; }
+        .side-link{ padding:9px 12px; font-size:14.5px; }
+        .side-promo{ display:none; }
+        .main{ padding:18px 14px 60px; }
+        .banner{ padding:22px 18px 20px; }
+        .banner-art{ display:none; }
+        .panel-card{ padding:18px 16px; }
+        .features{ grid-template-columns:1fr 1fr; row-gap:14px; }
+        .feat{ justify-content:flex-start; }
+        .feat:nth-child(3){ border-left:0; }
       }
-      .sh-title{ font-size:clamp(26px,4vw,34px); line-height:1.3; margin:0; font-weight:800; }
-      .sh-tag{ margin:3px 0 0; color:var(--muted); font-size:15px; }
-      .sh-tag .hl{ color:var(--purple); font-weight:700; }
-      .badge{
-        margin-left:auto; display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
-        background:var(--purple-soft); color:var(--purple-ink); border:1px solid var(--line2);
-        border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:700; line-height:1.5;
-      }
-      .badge-dot{ width:8px; height:8px; border-radius:50%; background:var(--green); flex:none; }
-      .studio-head .lede{ margin:14px 0 12px; }
-      .studio-head .pills{ margin:0 0 4px; }
       @media (max-width:560px){
-        .studio-head{ padding:18px 16px 14px; }
-        .badge{ margin-left:0; }
-        .sh-mark{ width:46px; height:46px; border-radius:12px; }
-      }
-
-      .studio-grid{ display:grid; gap:16px; margin-bottom:16px; }
-      .studio-grid .card{ margin-bottom:0; }
-      .panel-script textarea{ min-height:230px; }
-      @media (min-width:1024px){
-        .studio-grid{ grid-template-columns:1.18fr 1fr 1fr; }
-        .panel-script textarea{ min-height:400px; }
-      }
-      .panel-play .big-btn{ font-size:19px; padding:17px; min-height:64px; }
-      .panel-play .progress-track{ height:8px; }
-
-      #panelStt{ margin-top:10px; padding-top:30px; border-top:1px solid var(--line); }
-      #panelStt > h1{ font-size:clamp(22px,4vw,28px); }
-      .stt-grid{ display:grid; gap:16px; margin-bottom:16px; }
-      .stt-grid .card{ margin-bottom:0; }
-      @media (min-width:900px){
-        .stt-grid{ grid-template-columns:1fr 1.15fr; }
-        .panel-transcript textarea{ min-height:300px; }
+        .controls{ grid-template-columns:1fr; }
+        .ctrl{ padding:0; }
+        .ctrl + .ctrl{ border-left:0; border-top:1px solid var(--line); padding-top:16px; }
+        .ctrl:nth-child(3){ padding-left:0; }
+        .actions .act-btn{ flex:1 1 44%; }
+        .features{ grid-template-columns:1fr; }
+        .feat + .feat{ border-left:0; border-top:1px solid var(--line2); padding-top:12px; }
+        .feat:nth-child(3){ border-top:1px solid var(--line2); }
       }
     </style>
   </head>
   <body>
-    <div class="wrap">
+    <div class="layout">
+
+      <!-- ================= Sidebar ================= -->
+      <aside class="sidebar">
+        <div class="side-brand">
+          <span class="side-logo" aria-hidden="true">
+            <svg width="44" height="34" viewBox="0 0 44 34" fill="currentColor"><rect x="1" y="12" width="4" height="10" rx="2"/><rect x="9" y="6" width="4" height="22" rx="2"/><rect x="17" y="10" width="4" height="14" rx="2"/><rect x="25" y="2" width="4" height="30" rx="2"/><rect x="33" y="9" width="4" height="16" rx="2"/><rect x="41" y="14" width="3" height="6" rx="1.5"/></svg>
+          </span>
+          <div>
+            <p class="side-name">မြန်မာ TTS</p>
+            <p class="side-sub">Text to Speech</p>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="အဓိက မီနူး">
+          <a class="side-link active" href="#home">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+            TTS (Home)
+          </a>
+          <a class="side-link" href="#panelStt">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+            STT · အသံ → စာ
+          </a>
+          <a class="side-link" href="#downloadZone">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            အသံ ဒေါင်းလုပ်
+          </a>
+          <a class="side-link" href="#aboutCard">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            အကြောင်း
+          </a>
+        </nav>
+
+        <div class="side-promo">
+          <div class="promo-wave" aria-hidden="true">
+            <svg width="40" height="24" viewBox="0 0 44 34" fill="currentColor"><rect x="1" y="12" width="4" height="10" rx="2"/><rect x="9" y="6" width="4" height="22" rx="2"/><rect x="17" y="10" width="4" height="14" rx="2"/><rect x="25" y="2" width="4" height="30" rx="2"/><rect x="33" y="9" width="4" height="16" rx="2"/><rect x="41" y="14" width="3" height="6" rx="1.5"/></svg>
+          </div>
+          <h3>Turn Text into Natural Speech</h3>
+          <p>Fast • Easy • Free</p>
+        </div>
+      </aside>
+
+      <!-- ================= Main ================= -->
+      <div class="main">
+        <div class="main-inner">
 
       <div class="tabs hidden" role="tablist" aria-label="စာ အသံ ပြောင်းရန်">
         <button class="tab" id="tabTts" role="tab" aria-selected="true">
@@ -284,39 +394,109 @@
         </button>
       </div>
 
-      <!-- ================= Studio header ================= -->
-      <header class="studio-head">
-        <div class="sh-row">
-          <div class="sh-brand">
-            <span class="sh-mark" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            </span>
-            <div>
-              <h1 class="sh-title">မြန်မာ TTS</h1>
-              <p class="sh-tag">မြန်မာစာကို <span class="hl">အခမဲ့</span> အသံဖတ်ပေးမယ်</p>
+      <!-- ================= Banner ================= -->
+      <header class="banner" id="home">
+        <div class="banner-text">
+          <h1 class="banner-title">AI Text to Speech</h1>
+          <p class="banner-sub">မြန်မာစာကို အခမဲ့ အသံဖတ်ပေးမယ်</p>
+          <p class="lede">စာရိုက်ပါ (သို့) TXT ဖိုင်တင်ပါ → အသံရွေးပါ → <strong>Play</strong> နှိပ်ပြီး နားထောင်ပါ။ အကောင့်ဖွင့်စရာ မလိုပါ။</p>
+          <div class="banner-meta">
+            <div class="pills">
+              <span class="pill"><b>✓</b>အခမဲ့</span>
+              <span class="pill"><b>✓</b>ဖုန်းထဲမှာပဲ အလုပ်လုပ်</span>
+              <span class="pill"><b>✓</b>Offline ရ</span>
+              <span class="pill"><b>✓</b>မြန်မာ + English</span>
             </div>
+            <span class="badge"><span class="badge-dot"></span>Nara Mini v1 · အစစ်</span>
           </div>
-          <span class="badge"><span class="badge-dot"></span>Nara Mini v1 · အစစ်</span>
         </div>
-        <p class="lede">စာရိုက်ပါ (သို့) TXT ဖိုင်တင်ပါ → အသံရွေးပါ → <strong>အသံထုတ်မည်</strong> နှိပ်ပြီး နားထောင်ပါ။ အကောင့်ဖွင့်စရာ မလိုပါ။</p>
-        <div class="pills">
-          <span class="pill"><b>✓</b>အခမဲ့</span>
-          <span class="pill"><b>✓</b>ဖုန်းထဲမှာပဲ အလုပ်လုပ်</span>
-          <span class="pill"><b>✓</b>Offline ရ</span>
-          <span class="pill"><b>✓</b>မြန်မာ + English</span>
+        <div class="banner-art" aria-hidden="true">
+          <svg width="218" height="168" viewBox="0 0 218 168" fill="none">
+            <g fill="#C4B5FD">
+              <rect x="2" y="74" width="5" height="20" rx="2.5"/><rect x="14" y="64" width="5" height="40" rx="2.5"/>
+              <rect x="26" y="80" width="5" height="10" rx="2.5"/><rect x="38" y="58" width="5" height="52" rx="2.5"/>
+              <rect x="50" y="70" width="5" height="28" rx="2.5"/><rect x="62" y="82" width="5" height="8" rx="2.5"/>
+            </g>
+            <g fill="#C4B5FD">
+              <rect x="176" y="70" width="5" height="28" rx="2.5"/><rect x="188" y="60" width="5" height="48" rx="2.5"/>
+              <rect x="200" y="78" width="5" height="12" rx="2.5"/><rect x="211" y="68" width="5" height="32" rx="2.5"/>
+            </g>
+            <path d="M118 22a7 7 0 0 1 7 7v3h-46v-3a7 7 0 0 1 7-7z" fill="#5B21B6"/>
+            <rect x="86" y="30" width="32" height="62" rx="16" fill="#7C3AED"/>
+            <g stroke="#DDD0FF" stroke-width="2.4" stroke-linecap="round">
+              <path d="M93 44h18"/><path d="M93 53h18"/><path d="M93 62h18"/><path d="M93 71h18"/>
+            </g>
+            <path d="M74 62v10a28 28 0 0 0 56 0V62" stroke="#5B21B6" stroke-width="6" stroke-linecap="round"/>
+            <path d="M102 106v22" stroke="#5B21B6" stroke-width="6" stroke-linecap="round"/>
+            <path d="M82 140h40" stroke="#5B21B6" stroke-width="6" stroke-linecap="round"/>
+            <g>
+              <path d="M128 8h52a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-30l-12 12v-12h-10a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="#7C3AED"/>
+              <text x="154" y="32" text-anchor="middle" font-family="Noto Sans Myanmar, sans-serif" font-size="14" font-weight="700" fill="#fff">မင်္ဂလာပါ!</text>
+            </g>
+          </svg>
         </div>
       </header>
 
-      <!-- ================= TTS studio ================= -->
+      <!-- ================= TTS ================= -->
       <section id="panelTts" role="tabpanel" aria-labelledby="tabTts">
-        <div class="studio-grid">
+        <div class="panel-card">
 
-        <!-- အဆင့် ၁ · စာသား (Script panel) -->
-        <div class="card panel-script">
-          <div class="sec-head">
-            <span class="step-num">၁</span>
-            <h2>စာသား ထည့်ပါ</h2>
-            <span class="sec-sub">ရိုက်ထည့် (သို့) TXT ဖိုင် တင်ပါ</span>
+          <!-- Control row -->
+          <div class="controls">
+            <div class="ctrl">
+              <p class="ctrl-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                Language
+              </p>
+              <div class="lang-box">မြန်မာ + English</div>
+              <p class="lang-note">Nara Mini က နှစ်ဘာသာလုံးကို အလိုအလျောက် ဖတ်ပေးပါတယ်</p>
+            </div>
+
+            <div class="ctrl">
+              <p class="ctrl-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Voice · အသံ
+              </p>
+              <div id="voiceGroups"></div>
+            </div>
+
+            <div class="ctrl">
+              <label class="ctrl-head" for="speedRange">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Speed · အမြန်နှုန်း
+              </label>
+              <div class="speed-stack">
+                <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1" />
+                <span class="speed-val" id="speedVal">1.0x</span>
+              </div>
+              <p class="speed-note">0.5x (နှေး) — 2.0x (မြန်)</p>
+            </div>
+
+            <div class="ctrl">
+              <p class="ctrl-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                အသံထွက်
+              </p>
+              <details class="fix">
+                <summary>အသံထွက် ပြင်မည်</summary>
+                <p class="hint" style="margin-top:8px;">မှားဖတ်တဲ့ စကားလုံးကို ရေးပြီး ဘယ်လိုဖတ်ရမလဲ ထည့်ပါ — ဒီစာမျက်နှာ ဖွင့်ထားသရွေ့ မှတ်ထားပါမယ်။</p>
+                <div class="fix-form">
+                  <input id="fixFrom" type="text" placeholder="မှားဖတ်တဲ့ စကားလုံး" aria-label="မှားဖတ်တဲ့ စကားလုံး" />
+                  <input id="fixTo" type="text" placeholder="ဒီလိုဖတ်ပါ" aria-label="ဒီလိုဖတ်ပါ" />
+                  <button class="tool-btn" id="fixAdd" type="button">＋ ထည့်မည်</button>
+                </div>
+                <div class="fix-list" id="fixList"></div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Text box -->
+          <div class="text-head">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              Enter Your Text · စာရိုက်ထည့်ပါ
+            </h2>
+            <span class="char-count">စာလုံးရေ <b id="charCount">0</b></span>
           </div>
           <textarea id="ttsText" placeholder="အသံထုတ်လိုသော စာသားကို ဒီမှာ ရေးပါ (သို့) TXT ဖိုင် တင်ပါ …" aria-label="အသံထုတ်လိုသော စာသား"></textarea>
 
@@ -330,58 +510,35 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
               ဇာတ်လမ်း နမူနာ
             </button>
-            <button class="tool-btn" id="clearBtn" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-              အသစ်စမည်
-            </button>
-            <span class="char-count">စာလုံးရေ <b id="charCount">0</b></span>
           </div>
           <p class="hint">ခဏရပ်ချင်ရင် <code>[ရပ်]</code> (၁ စက္ကန့်) · <code>[ရပ် ၂]</code> (၂ စက္ကန့်) ထည့်ပါ · စာပိုဒ်ခြားရင်လည်း ခဏရပ်ပါတယ်</p>
-        </div>
 
-        <!-- အဆင့် ၂ · အသံနဲ့ အမြန်နှုန်း (Voice & Control panel) -->
-        <div class="card panel-voice">
-          <div class="sec-head">
-            <span class="step-num">၂</span>
-            <h2>အသံ ရွေးပါ</h2>
-            <span class="sec-sub">Nara Mini v1 · အသံ ၄ မျိုး</span>
+          <!-- Action buttons -->
+          <div class="actions" id="downloadZone">
+            <button class="act-btn play" id="speakBtn" type="button">Play</button>
+            <button class="act-btn outline" id="pauseBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>
+              <span id="pauseLabel">Pause</span>
+            </button>
+            <button class="act-btn outline" id="stopBtn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+              Stop
+            </button>
+            <a class="act-btn outline" id="downloadWavBtn" download="myanmar-tts.wav">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              Download WAV
+            </a>
+            <button class="act-btn outline" id="clearBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Clear
+            </button>
           </div>
-          <div id="voiceGroups"></div>
 
-          <div class="speed-row">
-            <label for="speedRange">အမြန်နှုန်း</label>
-            <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1" />
-            <span class="speed-val" id="speedVal">1.0x</span>
-          </div>
-
-          <details class="fix">
-            <summary>အသံထွက် ပြင်မည်</summary>
-            <p class="hint" style="margin-top:8px;">မှားဖတ်တဲ့ စကားလုံးကို ရေးပြီး ဘယ်လိုဖတ်ရမလဲ ထည့်ပါ — ဒီစာမျက်နှာ ဖွင့်ထားသရွေ့ မှတ်ထားပါမယ်။</p>
-            <div class="fix-form">
-              <input id="fixFrom" type="text" placeholder="မှားဖတ်တဲ့ စကားလုံး" aria-label="မှားဖတ်တဲ့ စကားလုံး" />
-              <input id="fixTo" type="text" placeholder="ဒီလိုဖတ်ပါ" aria-label="ဒီလိုဖတ်ပါ" />
-              <button class="tool-btn" id="fixAdd" type="button">＋ ထည့်မည်</button>
-            </div>
-            <div class="fix-list" id="fixList"></div>
-          </details>
-        </div>
-
-        <!-- အဆင့် ၃ · အသံထုတ်ရန် (Playback panel) -->
-        <div class="card panel-play">
-          <div class="sec-head">
-            <span class="step-num">၃</span>
-            <h2>အသံထုတ်ပြီး နားထောင်ပါ</h2>
-          </div>
-          <button class="big-btn" id="speakBtn" type="button">အသံထုတ်မည်</button>
           <div class="status" id="ttsStatus" role="status"></div>
           <div class="progress-track" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div>
           <audio class="audio-player" id="ttsAudio" controls preload="metadata"></audio>
 
           <div class="result-actions" id="resultActions">
-            <a class="tool-btn" id="downloadWavBtn" download="myanmar-tts.wav">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-              WAV ဒေါင်းလုပ်
-            </a>
             <button class="tool-btn" id="replayBtn" type="button">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
               ပြန်နားထောင်မည်
@@ -395,7 +552,25 @@
           <p class="model-note" id="modelNote">အသံတွေက <b>Nara Mini v1 အစစ်</b>ပါ — SagaPyaw engine နဲ့ သင့်ဖုန်း/ကွန်ပျူတာထဲမှာပဲ run ပါတယ်။ အသံတစ်မျိုး ပထမအကြိမ် <b>၁၈၁ MB</b> ဒေါင်းရပါမယ် (Wi-Fi သုံးပါ)၊ ပြီးရင် Cache ထဲမှာ သိမ်းထားပြီး နောက်အကြိမ်တွေ Offline ဖတ်လို့ရပါတယ်။</p>
         </div>
 
-        </div><!-- /studio-grid -->
+        <!-- Feature strip -->
+        <div class="features">
+          <div class="feat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="6" rx="1.5"/><rect x="7.5" y="5" width="3" height="14" rx="1.5"/><rect x="13" y="8" width="3" height="8" rx="1.5"/><rect x="18.5" y="3" width="3" height="18" rx="1.5"/></svg>
+            <div><b>Natural Voice</b><span>သဘာဝကျတဲ့ အသံ</span></div>
+          </div>
+          <div class="feat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <div><b>Fast Processing</b><span>စက္ကန့်ပိုင်းအတွင်း</span></div>
+          </div>
+          <div class="feat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <div><b>မြန်မာ + English</b><span>နှစ်ဘာသာ ဖတ်နိုင်</span></div>
+          </div>
+          <div class="feat">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            <div><b>Download Audio</b><span>WAV ဖိုင် ရယူနိုင်</span></div>
+          </div>
+        </div>
 
         <div class="card">
           <h2>သိထားရမယ့် အချက်</h2>
@@ -403,7 +578,7 @@
             <li>အသံတစ်မျိုး ပထမအကြိမ် ၁၈၁ MB ဒေါင်းရပါတယ် — Wi-Fi နဲ့ ဖွင့်တာ အကောင်းဆုံးပါ။ Cache ထဲမှာ အသံ ၂ မျိုးအထိ သိမ်းထားပါတယ်။</li>
             <li>သင့်စာသားတွေ ဘယ်ဆာဗာကိုမှ မပို့ပါ — မော်ဒယ် ဒေါင်းပြီးတာနဲ့ အသံထုတ်တာ အားလုံး သင့်စက်ထဲမှာပဲ ဖြစ်ပါတယ်။</li>
             <li>ဖုန်းမှာ desktop ထက် နှေးနိုင်ပါတယ်။ စာရှည်ရင် အပိုင်းလိုက် ခွဲဖတ်ပေးပါတယ်။ ဖတ်နေစဉ် တခြားအသံ မဖွင့်ပါနဲ့။</li>
-            <li>ဂဏန်း၊ နာမည်နဲ့ English ရောတဲ့နေရာမှာ အသံထွက် မှားနိုင်ပါတယ် — အဆင့် ၂ က <strong>အသံထွက် ပြင်မည်</strong> နဲ့ ပြင်လို့ရပါတယ်။</li>
+            <li>ဂဏန်း၊ နာမည်နဲ့ English ရောတဲ့နေရာမှာ အသံထွက် မှားနိုင်ပါတယ် — အသံထွက် ပြင်မည် နဲ့ ပြင်လို့ရပါတယ်။</li>
             <li>AI အသံဖြစ်ကြောင်း ဖော်ပြပေးပါ။ တခြားသူကို အယောင်ဆောင်ဖို့၊ မှားယွင်းတဲ့ သတင်းဖြန့်ဖို့ မသုံးပါနဲ့။</li>
           </ul>
         </div>
@@ -495,7 +670,7 @@
         Nara Mini v1 အသံအစစ် · SagaPyaw engine · အားလုံး သင့်စက်ထဲမှာပဲ အလုပ်လုပ်ပါတယ်။
       </div>
 
-      <div class="card">
+      <div class="card" id="aboutCard">
         <h2>အထူး ကျေးဇူးတင်လွှာ</h2>
         <p>ဒီလို စာမျက်နှာမျိုးကို အောက်ပါ open-source လက်ရာများအပေါ်မှာ တည်ဆောက်နိုင်ပါတယ်။ ဖန်တီးသူများအားလုံးကို လေးလေးစားစား ကျေးဇူးတင်ပါတယ်။</p>
         <ul>
@@ -509,7 +684,9 @@
         <p style="margin-top:12px;">မူရင်း စာမျက်နှာ — <a href="https://voice.nextchapterkonay.io/" target="_blank" rel="noopener">NC Voice (voice.nextchapterkonay.io)</a> · <strong>Next Chapter (Ko Nay)</strong></p>
       </div>
 
-    </div>
+        </div><!-- /main-inner -->
+      </div><!-- /main -->
+    </div><!-- /layout -->
     <div class="toast" id="toast" role="status"></div>
 
     <script>
@@ -580,7 +757,7 @@
               btn.setAttribute("aria-pressed", "true");
               var dl = btn.querySelector(".dl");
               if (dl && dl.textContent.indexOf("✓") === 0){
-                setStatus('<span class="dot"></span><b>' + v.name + '</b> ကို ရွေးထားပါတယ် — Cache ထဲမှာ ရှိပြီးသားပါ။ စာရိုက်ပြီး <b>အသံထုတ်မည်</b> နှိပ်ပါ။', false);
+                setStatus('<span class="dot"></span><b>' + v.name + '</b> ကို ရွေးထားပါတယ် — Cache ထဲမှာ ရှိပြီးသားပါ။ စာရိုက်ပြီး <b>Play</b> နှိပ်ပါ။', false);
               } else {
                 setStatus('<span class="dot"></span><b>' + v.name + '</b> ကို ရွေးထားပါတယ် — ပထမအကြိမ် ဖတ်တဲ့အခါ မော်ဒယ် ၁၈၁ MB ဒေါင်းပါမယ် (Wi-Fi သုံးပါ)။', false);
               }
@@ -784,7 +961,7 @@
         }
         function setSpeakBtn(running){
           var btn = $("speakBtn");
-          btn.textContent = running ? "ရပ်မည်" : "အသံထုတ်မည်";
+          btn.textContent = running ? "Stop" : "Play";
           btn.classList.toggle("stop", running);
           btn.disabled = false;
         }
@@ -883,6 +1060,18 @@
           var a = $("ttsAudio");
           if (wavUrl){ a.currentTime = 0; a.playbackRate = currentSpeed(); a.play().catch(function(){}); }
           else startSpeaking();
+        });
+        $("pauseBtn").addEventListener("click", function(){
+          var a = $("ttsAudio");
+          if (speaking){ toast("ဖတ်နေတုန်းမှာ ခဏရပ်လို့ မရပါ — Stop နှိပ်ပါ"); return; }
+          if (!wavUrl){ toast("အရင် Play နှိပ်ပြီး အသံထုတ်ပါ"); return; }
+          if (a.paused){ a.play().catch(function(){}); $("pauseLabel").textContent = "Pause"; }
+          else { a.pause(); $("pauseLabel").textContent = "Resume"; }
+        });
+        $("stopBtn").addEventListener("click", function(){
+          if (speaking){ stopSpeaking(); setStatus("ရပ်လိုက်ပါပြီ။", false); return; }
+          var a = $("ttsAudio");
+          if (wavUrl){ a.pause(); a.currentTime = 0; $("pauseLabel").textContent = "Pause"; }
         });
         $("ttsAudio").addEventListener("play", function(){
           if (engine && engine.player) engine.player.stop();
