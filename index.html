@@ -142,6 +142,55 @@
       input[type="range"]{ flex:1; accent-color:var(--purple); height:36px; cursor:pointer; min-width:0; }
       .speed-note{ color:var(--muted); font-size:12.5px; margin:2px 0 0; line-height:1.6; }
 
+      /* ---------- emotion preset row ---------- */
+      .emotion-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding-top:18px; }
+      .emotion-row .ctrl-head{ margin:0; }
+      .emotion-select{
+        font:inherit; font-size:15.5px; font-weight:600; color:var(--text); background:var(--surface3);
+        border:1px solid var(--line2); border-radius:12px; padding:9px 12px; min-height:46px;
+        flex:1 1 190px; max-width:320px; cursor:pointer;
+      }
+      .emotion-info{ color:var(--muted); font-size:13.5px; line-height:1.6; }
+      .emotion-note{ flex-basis:100%; color:var(--muted2); font-size:12.5px; margin:0; line-height:1.7; }
+
+      /* ---------- dialogue mode ---------- */
+      .dialogue-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding-top:18px; }
+      .dialogue-toggle{
+        display:inline-flex; align-items:center; gap:9px; border:1.5px solid var(--line2);
+        background:var(--purple-softer); color:var(--purple-ink); border-radius:999px;
+        padding:9px 18px; font:inherit; font-size:15px; font-weight:700; cursor:pointer; min-height:46px;
+      }
+      .dialogue-toggle svg{ flex:none; }
+      .dialogue-toggle[aria-pressed="true"]{ background:var(--btn); border-color:var(--btn); color:#fff; box-shadow:0 6px 16px rgba(124,58,237,.35); }
+      .dialogue-state{ color:var(--muted); font-size:13.5px; line-height:1.6; }
+      .dialogue-bar .tool-btn{ margin-left:auto; }
+      .dialogue-panel{
+        margin-top:14px; background:var(--surface3); border:1px solid var(--line);
+        border-radius:14px; padding:14px 16px;
+      }
+      .dialogue-help{ color:var(--muted); font-size:13.5px; margin:0 0 12px; line-height:1.85; }
+      .dialogue-help code{
+        background:var(--surface); border:1px solid var(--line); border-radius:6px;
+        padding:1px 7px; color:var(--purple-ink); font-weight:600; font-family:inherit;
+      }
+      .cast-title{ font-weight:700; font-size:14.5px; margin:0 0 8px; }
+      .cast-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .cast-row{ display:flex; gap:8px; min-width:0; }
+      .cast-row input{
+        flex:1 1 130px; min-width:0; background:var(--surface); border:1px solid var(--line);
+        border-radius:10px; color:var(--text); font:inherit; font-size:14.5px; padding:9px 12px; min-height:44px;
+      }
+      .cast-row select{
+        flex:1 1 130px; min-width:0; background:var(--surface); border:1px solid var(--line);
+        border-radius:10px; color:var(--text); font:inherit; font-size:14.5px; font-weight:600;
+        padding:9px 10px; min-height:44px; cursor:pointer;
+      }
+      textarea.dialogue-on{ border-color:var(--purple); }
+      @media (max-width:680px){
+        .cast-grid{ grid-template-columns:1fr; }
+        .dialogue-bar .tool-btn{ margin-left:0; }
+      }
+
       /* ---------- text box ---------- */
       .text-head{ display:flex; align-items:center; gap:12px; margin:20px 0 12px; }
       .text-head h2{ font-size:17px; margin:0; font-weight:700; display:flex; align-items:center; gap:9px; }
@@ -486,7 +535,7 @@
                 Speed · အမြန်နှုန်း
               </label>
               <div class="speed-stack">
-                <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1" />
+                <input type="range" id="speedRange" min="0.5" max="2" step="0.05" value="1" />
                 <span class="speed-val" id="speedVal">1.0x</span>
               </div>
               <p class="speed-note">0.5x (နှေး) — 2.0x (မြန်)</p>
@@ -508,6 +557,80 @@
                 <div class="fix-list" id="fixList"></div>
               </details>
             </div>
+          </div>
+
+          <!-- Emotion preset (DSP approximation — speed + pause + gain) -->
+          <div class="emotion-row">
+            <label class="ctrl-head" for="emotionSelect">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>
+              ခံစားချက် · Emotion
+            </label>
+            <select class="emotion-select" id="emotionSelect" aria-label="ခံစားချက် ရွေးရန်">
+              <option value="normal" selected>ပုံမှန်</option>
+              <option value="angry">စိတ်တိုတာ</option>
+              <option value="sad">ဝမ်းနည်းတာ</option>
+              <option value="happy">ဝမ်းသာတာ</option>
+              <option value="joyful">ပျော်ရွှင်တာ</option>
+              <option value="fearful">ကြောက်တာ</option>
+            </select>
+            <span class="emotion-info" id="emotionInfo">အမြန် 1.0x · အသံအကျယ် ပုံမှန် · ရပ်နား ပုံမှန်</span>
+            <p class="emotion-note">ခံစားချက် (အမြန်နှုန်း + ရပ်နား + အသံအကျယ်ဖြင့် အတုယူထားသည် — တကယ့် neural emotion မဟုတ်)</p>
+          </div>
+
+          <!-- Dialogue mode (စကားပြော) -->
+          <div class="dialogue-bar">
+            <button type="button" class="dialogue-toggle" id="dialogueToggle" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Dialogue · စကားပြော
+            </button>
+            <span class="dialogue-state" id="dialogueState">ပိတ်ထားပါတယ် — ပုံမှန် TTS mode နဲ့ ဖတ်ပါမယ်</span>
+            <button class="tool-btn hidden" id="dialogueSampleBtn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              နမူနာ ထည့်မည်
+            </button>
+          </div>
+          <div class="dialogue-panel hidden" id="dialoguePanel">
+            <p class="dialogue-help">တစ်ကြောင်းချင်း ဒီပုံစံနဲ့ ရေးပါ — <code>နာမည် [ခံစားချက်]: စာသား</code> · ခံစားချက် မပါရင် အပေါ်မှာ ရွေးထားတဲ့ ခံစားချက်နဲ့ ဖတ်ပါမယ် · နာမည် မပါတဲ့ စာကြောင်းက ပြောပြသူ (narrator) အဖြစ် လက်ရှိ ရွေးထားတဲ့ အသံနဲ့ ဖတ်ပါမယ်။ နာမည်နဲ့ [ခံစားချက်] tag တွေကို အသံထဲမှာ မဖတ်ပါ — စာသားသက်သက်ပဲ ဖတ်ပါတယ်။</p>
+            <p class="cast-title">ဇာတ်ကောင် → အသံ သတ်မှတ်ချက် (၄ ယောက်အထိ)</p>
+            <div class="cast-grid">
+              <div class="cast-row">
+                <input type="text" id="castName0" placeholder="ဇာတ်ကောင် နာမည် (ဥပမာ ဆော့ဝူ)" aria-label="ဇာတ်ကောင် ၁ နာမည်" />
+                <select id="castVoice0" aria-label="ဇာတ်ကောင် ၁ အသံ">
+                  <option value="shoon" selected>ရွှန်း · Shoon</option>
+                  <option value="thazin">သဇင် · Thazin</option>
+                  <option value="ko-banyar">ကိုဗညား · Ko Banyar</option>
+                  <option value="htet-myat">ထက်မြက် · Htet Myat</option>
+                </select>
+              </div>
+              <div class="cast-row">
+                <input type="text" id="castName1" placeholder="ဇာတ်ကောင် နာမည် (ဥပမာ ဆူအန်)" aria-label="ဇာတ်ကောင် ၂ နာမည်" />
+                <select id="castVoice1" aria-label="ဇာတ်ကောင် ၂ အသံ">
+                  <option value="shoon">ရွှန်း · Shoon</option>
+                  <option value="thazin" selected>သဇင် · Thazin</option>
+                  <option value="ko-banyar">ကိုဗညား · Ko Banyar</option>
+                  <option value="htet-myat">ထက်မြက် · Htet Myat</option>
+                </select>
+              </div>
+              <div class="cast-row">
+                <input type="text" id="castName2" placeholder="ဇာတ်ကောင် နာမည်" aria-label="ဇာတ်ကောင် ၃ နာမည်" />
+                <select id="castVoice2" aria-label="ဇာတ်ကောင် ၃ အသံ">
+                  <option value="shoon">ရွှန်း · Shoon</option>
+                  <option value="thazin">သဇင် · Thazin</option>
+                  <option value="ko-banyar" selected>ကိုဗညား · Ko Banyar</option>
+                  <option value="htet-myat">ထက်မြက် · Htet Myat</option>
+                </select>
+              </div>
+              <div class="cast-row">
+                <input type="text" id="castName3" placeholder="ဇာတ်ကောင် နာမည်" aria-label="ဇာတ်ကောင် ၄ နာမည်" />
+                <select id="castVoice3" aria-label="ဇာတ်ကောင် ၄ အသံ">
+                  <option value="shoon">ရွှန်း · Shoon</option>
+                  <option value="thazin">သဇင် · Thazin</option>
+                  <option value="ko-banyar">ကိုဗညား · Ko Banyar</option>
+                  <option value="htet-myat" selected>ထက်မြက် · Htet Myat</option>
+                </select>
+              </div>
+            </div>
+            <p class="hint">နာမည် မသတ်မှတ်ရသေးတဲ့ ဇာတ်ကောင်က လက်ရှိ ရွေးထားတဲ့ အသံနဲ့ ဖတ်ပါမယ်။ အသံပြောင်းတိုင်း မော်ဒယ် ပြန် load ပါတယ် — Cache ထဲမှာ ရှိပြီးသား အသံဆိုရင် မြန်ပါတယ်။ WAV ဒေါင်းလုပ်ထဲမှာပါ အသံအပြောင်းနဲ့ ခံစားချက်တွေ အကုန် ပါပါမယ်။</p>
           </div>
 
           <!-- Text box -->
@@ -839,6 +962,70 @@
           statusEl.classList.toggle("speaking", !!isSpeaking);
         }
         function currentSpeed(){ return parseFloat($("speedRange").value) || 1; }
+        function fmtSpeed(v){ return (Math.round(v * 100) / 100).toFixed(2).replace(/0$/, ""); }
+
+        /* ---------- Emotion preset (DSP approximation) ----------
+           Nara Mini / Kokoro မှာ emotion parameter မရှိလို့ speed (resample) + gain + pause tag တွေနဲ့ အတုယူတယ်။
+           Speed နဲ့ gain ကို sample တွေထဲ တကယ် ထည့်တာမို့ live playback မှာရော WAV download မှာပါ သက်ရောက်တယ်။ */
+        var EMOTIONS = [
+          { id:"normal",  name:"ပုံမှန်",       speed:1,    gain:1,    tag:null,      info:"အမြန် 1.0x · အသံအကျယ် ပုံမှန် · ရပ်နား ပုံမှန်" },
+          { id:"angry",   name:"စိတ်တိုတာ",    speed:1.25, gain:1.25, tag:null,      info:"အမြန် 1.25x · အသံကျယ် · ရပ်နားတို" },
+          { id:"sad",     name:"ဝမ်းနည်းတာ",   speed:0.75, gain:0.7,  tag:"[ရပ် ၂]", info:"အမြန် 0.75x · အသံတိုး · ဝါကျတိုင်း ရပ်နားရှည် (၂ စက္ကန့်)" },
+          { id:"happy",   name:"ဝမ်းသာတာ",     speed:1.15, gain:1.2,  tag:null,      info:"အမြန် 1.15x · အသံကျယ် · ရပ်နားတို" },
+          { id:"joyful",  name:"ပျော်ရွှင်တာ",  speed:1.3,  gain:1.25, tag:null,      info:"အမြန် 1.3x · အသံကျယ် · ရပ်နားတို" },
+          { id:"fearful", name:"ကြောက်တာ",     speed:0.9,  gain:0.6,  tag:"[ရပ်]",   info:"အမြန် 0.9x · အသံတိုးတိုး · ဝါကျတိုင်း ရပ်နားရှည် (၁ စက္ကန့်)" }
+        ];
+        var currentEmotion = EMOTIONS[0];
+        function emotionById(id){
+          for (var i = 0; i < EMOTIONS.length; i++) if (EMOTIONS[i].id === id) return EMOTIONS[i];
+          return EMOTIONS[0];
+        }
+        /* speed ကို sample ထဲ တကယ် ပြောင်းတယ် — linear interpolation resample (ကြာချိန် + အသံနေအထား ပြောင်းတယ်) */
+        function resampleSpeed(samples, speed){
+          if (!speed || speed === 1 || !samples.length) return samples;
+          var outLen = Math.max(1, Math.floor(samples.length / speed));
+          var out = new Float32Array(outLen);
+          for (var i = 0; i < outLen; i++){
+            var pos = i * speed;
+            var idx = Math.floor(pos);
+            var frac = pos - idx;
+            var a = samples[idx];
+            var b = idx + 1 < samples.length ? samples[idx + 1] : a;
+            out[i] = a + (b - a) * frac;
+          }
+          return out;
+        }
+        /* gain ကို sample တွေပေါ် တကယ် မြှောက်တယ် (clip မဖြစ်အောင် [-1, 1] ညှပ်တယ်) */
+        function applyGainInPlace(samples, gain){
+          if (!gain || gain === 1) return samples;
+          for (var i = 0; i < samples.length; i++){
+            var v = samples[i] * gain;
+            samples[i] = v > 1 ? 1 : (v < -1 ? -1 : v);
+          }
+          return samples;
+        }
+        /* ဝါကျအဆုံး (။ ? ! .) တိုင်းနောက်မှာ pause tag ထည့်တယ် — tag ရှိပြီးသား/နောက်ဆုံးဝါကျဆို မထည့်ဘူး */
+        function insertEmotionPauses(text, tag){
+          if (!tag) return text;
+          return text.replace(/(။|\?|!|\.)( *)/g, function(m, punct, sep, offset, str){
+            var rest = str.slice(offset + m.length);
+            if (!rest.trim()) return m;
+            if (rest.indexOf("[ရပ်") === 0) return m;
+            if (punct === "." && offset > 0 && /[0-9]/.test(str.charAt(offset - 1)) && /^[0-9]/.test(rest)) return m;
+            return punct + " " + tag + " ";
+          });
+        }
+        $("emotionSelect").addEventListener("change", function(){
+          var emo = emotionById(this.value);
+          currentEmotion = emo;
+          var sr = $("speedRange");
+          sr.value = emo.speed;
+          $("speedVal").textContent = fmtSpeed(emo.speed) + "x";
+          var a = $("ttsAudio");
+          if (a) a.playbackRate = currentSpeed() / wavSpeed;
+          $("emotionInfo").textContent = emo.info;
+          toast("ခံစားချက် — " + emo.name + " ရွေးထားပါတယ်");
+        });
 
         var storePromise = null;
         function loadStore(){
@@ -877,7 +1064,7 @@
             import("data:application/javascript;base64,LyoqCiAqIEdhcGxlc3MgcGxheWJhY2sgcXVldWUgZm9yIHN0cmVhbWVkIGNodW5rcy4KICoKICogQ2h1bmtzIGFycml2ZSBzbG93ZXIgdGhhbiByZWFsIHRpbWUsIHNvIGVhY2ggb25lIGlzIHNjaGVkdWxlZCBvbiB0aGUgYXVkaW8KICogY2xvY2sgYWhlYWQgb2YgdGhlIHByZXZpb3VzIG9uZSBpbnN0ZWFkIG9mIGJlaW5nIHBsYXllZCBpbW1lZGlhdGVseS4gVGhhdCBpcwogKiB3aGF0IG1ha2VzIHN0cmVhbWluZyBzb3VuZCBjb250aW51b3VzIHJhdGhlciB0aGFuIHN0dXR0ZXJpbmcuCiAqLwoKZXhwb3J0IGNsYXNzIFN0cmVhbVBsYXllciB7CiAgLyoqIEBwYXJhbSB7bnVtYmVyfSBzYW1wbGVSYXRlIHNhbXBsZSByYXRlIG9mIHRoZSBpbmNvbWluZyBjaHVua3MgKi8KICBjb25zdHJ1Y3RvcihzYW1wbGVSYXRlKSB7CiAgICB0aGlzLnNhbXBsZVJhdGUgPSBzYW1wbGVSYXRlOwogICAgdGhpcy5jdHggPSBudWxsOwogICAgdGhpcy5hdCA9IDA7CiAgICB0aGlzLnNvdXJjZXMgPSBuZXcgU2V0KCk7CiAgICB0aGlzLm9uc3RhdGUgPSBudWxsOwogIH0KCiAgLyoqCiAgICogTXVzdCBiZSBjYWxsZWQgZnJvbSBhIHVzZXIgZ2VzdHVyZTogaU9TIHJlZnVzZXMgdG8gc3RhcnQgYW4gQXVkaW9Db250ZXh0CiAgICogb3RoZXJ3aXNlLCBhbmQgdGhlIHBhZ2Ugd291bGQgc3RheSBzaWxlbnQgd2l0aCBubyBlcnJvci4KICAgKi8KICBhc3luYyB1bmxvY2soKSB7CiAgICBpZiAoIXRoaXMuY3R4KSB7CiAgICAgIGNvbnN0IEN0b3IgPSB3aW5kb3cuQXVkaW9Db250ZXh0IHx8IHdpbmRvdy53ZWJraXRBdWRpb0NvbnRleHQ7CiAgICAgIHRoaXMuY3R4ID0gbmV3IEN0b3IoKTsKICAgICAgLy8gU2FmYXJpIGlnbm9yZXMgdGhlIGhhcmR3YXJlIG11dGUgc3dpdGNoIGZvciBXZWIgQXVkaW8gdW5sZXNzIHRoZSBhdWRpbwogICAgICAvLyBzZXNzaW9uIGlzIGRlY2xhcmVkIGFzIHBsYXliYWNrIChpT1MgMTYuNCspLiBIYXJtbGVzcyBlbHNld2hlcmUuCiAgICAgIHRyeSB7CiAgICAgICAgaWYgKG5hdmlnYXRvci5hdWRpb1Nlc3Npb24pIG5hdmlnYXRvci5hdWRpb1Nlc3Npb24udHlwZSA9ICdwbGF5YmFjayc7CiAgICAgIH0gY2F0Y2ggewogICAgICAgIC8qIG5vdCBzdXBwb3J0ZWQgKi8KICAgICAgfQogICAgfQogICAgaWYgKHRoaXMuY3R4LnN0YXRlICE9PSAncnVubmluZycpIGF3YWl0IHRoaXMuY3R4LnJlc3VtZSgpOwogICAgcmV0dXJuIHRoaXMuY3R4OwogIH0KCiAgZ2V0IHBsYXlpbmcoKSB7CiAgICByZXR1cm4gdGhpcy5zb3VyY2VzLnNpemUgPiAwOwogIH0KCiAgLyoqIFNlY29uZHMgb2YgYXVkaW8gYWxyZWFkeSBzY2hlZHVsZWQgYnV0IG5vdCB5ZXQgcGxheWVkLiAqLwogIGdldCBxdWV1ZWQoKSB7CiAgICBpZiAoIXRoaXMuY3R4KSByZXR1cm4gMDsKICAgIHJldHVybiBNYXRoLm1heCgwLCB0aGlzLmF0IC0gdGhpcy5jdHguY3VycmVudFRpbWUpOwogIH0KCiAgLyoqIFF1ZXVlIG9uZSBjaHVuay4gUmV0dXJucyB0aGUgdGltZSAoaW4gc2Vjb25kcykgaXQgd2lsbCBzdGFydCBhdC4gKi8KICBwdXNoKHNhbXBsZXMpIHsKICAgIGlmICghdGhpcy5jdHgpIHRocm93IG5ldyBFcnJvcigncGxheWVyIG5vdCB1bmxvY2tlZCcpOwogICAgY29uc3QgY3R4ID0gdGhpcy5jdHg7CiAgICBjb25zdCBidWZmZXIgPSBjdHguY3JlYXRlQnVmZmVyKDEsIHNhbXBsZXMubGVuZ3RoLCB0aGlzLnNhbXBsZVJhdGUpOwogICAgYnVmZmVyLmNvcHlUb0NoYW5uZWwoc2FtcGxlcywgMCk7CgogICAgLy8gU21hbGwgbGVhZCBzbyB0aGUgZmlyc3QgY2h1bmsgaXMgbm90IGNsaXBwZWQgYnkgc2NoZWR1bGluZyBqaXR0ZXIuCiAgICBjb25zdCBzdGFydEF0ID0gTWF0aC5tYXgodGhpcy5hdCwgY3R4LmN1cnJlbnRUaW1lICsgMC4wNCk7CiAgICBjb25zdCBzb3VyY2UgPSBjdHguY3JlYXRlQnVmZmVyU291cmNlKCk7CiAgICBzb3VyY2UuYnVmZmVyID0gYnVmZmVyOwogICAgc291cmNlLmNvbm5lY3QoY3R4LmRlc3RpbmF0aW9uKTsKICAgIHRoaXMuc291cmNlcy5hZGQoc291cmNlKTsKICAgIHNvdXJjZS5vbmVuZGVkID0gKCkgPT4gewogICAgICB0aGlzLnNvdXJjZXMuZGVsZXRlKHNvdXJjZSk7CiAgICAgIGlmICh0aGlzLnNvdXJjZXMuc2l6ZSA9PT0gMCkgdGhpcy5vbnN0YXRlPy4oJ2lkbGUnKTsKICAgIH07CiAgICBzb3VyY2Uuc3RhcnQoc3RhcnRBdCk7CiAgICB0aGlzLmF0ID0gc3RhcnRBdCArIGJ1ZmZlci5kdXJhdGlvbjsKICAgIHRoaXMub25zdGF0ZT8uKCdwbGF5aW5nJyk7CiAgICByZXR1cm4gc3RhcnRBdDsKICB9CgogIHN0b3AoKSB7CiAgICBmb3IgKGNvbnN0IHNvdXJjZSBvZiB0aGlzLnNvdXJjZXMpIHsKICAgICAgdHJ5IHsKICAgICAgICBzb3VyY2Uuc3RvcCgpOwogICAgICB9IGNhdGNoIHsKICAgICAgICAvKiBhbHJlYWR5IHN0b3BwZWQgKi8KICAgICAgfQogICAgfQogICAgdGhpcy5zb3VyY2VzLmNsZWFyKCk7CiAgICB0aGlzLmF0ID0gMDsKICAgIHRoaXMub25zdGF0ZT8uKCdpZGxlJyk7CiAgfQoKICBhc3luYyBjbG9zZSgpIHsKICAgIHRoaXMuc3RvcCgpOwogICAgaWYgKHRoaXMuY3R4KSB7CiAgICAgIGF3YWl0IHRoaXMuY3R4LmNsb3NlKCk7CiAgICAgIHRoaXMuY3R4ID0gbnVsbDsKICAgIH0KICB9Cn0K")
           ]).then(function(mods){
             var ort = mods[0];
-            ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+            ort.env.wasm.wasmPaths = new URL("assets/vendor/", document.baseURI).href;
             var hw = navigator.hardwareConcurrency || 2;
             ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, hw) : 1;
             ort.env.wasm.proxy = true;
@@ -959,7 +1146,7 @@
         }
 
         /* ---------- speaking ---------- */
-        var speaking = false, abortCtl = null, wavUrl = null;
+        var speaking = false, abortCtl = null, wavUrl = null, wavSpeed = 1;
 
         function applyFixes(text){
           var out = text;
@@ -1037,7 +1224,10 @@
           var raw = $("ttsText").value.trim();
           if (!raw){ toast("အရင် စာသား ရိုက်ထည့်ပါ (သို့) နမူနာ ထည့်ပါ"); $("ttsText").focus(); return; }
           if (typeof WebAssembly === "undefined"){ toast("ဒီ browser မှာ WebAssembly မရပါ — Chrome နဲ့ စမ်းကြည့်ပါ"); return; }
-          var segs = splitSegments(applyFixes(raw));
+          var emo = currentEmotion;
+          var speed = currentSpeed();
+          var gain = emo.gain;
+          var segs = splitSegments(insertEmotionPauses(applyFixes(raw), emo.tag));
           var hasText = segs.some(function(s){ return s.text; });
           if (!hasText){ toast("ဖတ်စရာ စာ မတွေ့ပါ"); return; }
 
@@ -1072,10 +1262,17 @@
               for (;;){
                 var r = await gen.next();
                 if (r.done || !speaking) break;
-                parts.push(r.value.samples);
-                player.push(r.value.samples);
+                var chunkSamples = resampleSpeed(r.value.samples, speed);
+                parts.push(chunkSamples);
+                if (gain !== 1){
+                  var gainedChunk = chunkSamples.slice();
+                  applyGainInPlace(gainedChunk, gain);
+                  player.push(gainedChunk);
+                } else {
+                  player.push(chunkSamples);
+                }
                 chunkCount++;
-                audioSecs += r.value.samples.length / SR;
+                audioSecs += chunkSamples.length / SR;
                 barEl.style.width = Math.round(((si + (r.value.index + 1) / r.value.total) / segs.length) * 100) + "%";
                 setStatus('<span class="dot"></span><b>' + selectedVoice.name + '</b> အသံနဲ့ ဖတ်နေပါတယ် — အပိုင်း ' + chunkCount + ' · အသံ ' + audioSecs.toFixed(1) + ' စက္ကန့်', true);
               }
@@ -1086,13 +1283,15 @@
             /* WAV အစစ် ထုတ်တယ် (encodeWav) */
             var merged = trimSilence(mergeParts(parts));
             peakNormalize(merged);
+            applyGainInPlace(merged, gain);
             var wavBytes = eng.saga.encodeWav(merged, SR);
             var blob = new Blob([wavBytes], { type: "audio/wav" });
             if (wavUrl) URL.revokeObjectURL(wavUrl);
             wavUrl = URL.createObjectURL(blob);
             var audio = $("ttsAudio");
             audio.src = wavUrl;
-            audio.playbackRate = currentSpeed();
+            wavSpeed = speed;
+            audio.playbackRate = currentSpeed() / wavSpeed;
             audio.classList.add("show");
             var dl = $("downloadWavBtn");
             dl.href = wavUrl;
@@ -1116,7 +1315,7 @@
         });
         $("replayBtn").addEventListener("click", function(){
           var a = $("ttsAudio");
-          if (wavUrl){ a.currentTime = 0; a.playbackRate = currentSpeed(); a.play().catch(function(){}); }
+          if (wavUrl){ a.currentTime = 0; a.playbackRate = currentSpeed() / wavSpeed; a.play().catch(function(){}); }
           else startSpeaking();
         });
         $("pauseBtn").addEventListener("click", function(){
@@ -1134,9 +1333,213 @@
         $("ttsAudio").addEventListener("play", function(){
           if (engine && engine.player) engine.player.stop();
         });
+
+        /* ---------- Dialogue mode (စကားပြော) ----------
+           စာကြောင်းတိုင်းကို သူ့ဇာတ်ကောင်အသံ + သူ့ emotion (speed/gain/pause) နဲ့ သီးသန့် အသံထုတ်ပြီး
+           တစ်ပုဒ်တည်း ဆက်ပေးတယ်။ ရှိပြီးသား ensureModel / synthesizeStream / encodeWav တွေကိုပဲ ပြန်သုံးတယ် —
+           အသံပြောင်းဖို့ selectedVoice ကို ယာယီပြောင်းပြီး ensureModel() နဲ့ model လဲတယ် (Cache ရှိရင် မြန်တယ်)။
+           ပြီးရင် selectedVoice ကို မူရင်း ပြန်ထားတယ်။ နာမည်နဲ့ [emotion] tag ကို အသံထဲ မဖတ်ဘူး — စာသားပဲ ဖတ်တယ်။ */
+        var dialogueMode = false;
+        function escHtml(s){
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+        /* [စိတ်တိုး] / [ဝမ်းနည်း] စတဲ့ tag ကို EMOTIONS preset နဲ့ တိုက်တယ် — မသိတဲ့ tag ဆို null */
+        function emotionFromTag(tag){
+          if (!tag) return null;
+          var t = String(tag).trim(), low = t.toLowerCase();
+          if (t.indexOf("စိတ်တို") >= 0 || low.indexOf("angry") >= 0 || low.indexOf("anger") >= 0) return emotionById("angry");
+          if (t.indexOf("ဝမ်းနည်း") >= 0 || low.indexOf("sad") >= 0) return emotionById("sad");
+          if (t.indexOf("ဝမ်းသာ") >= 0 || low.indexOf("happy") >= 0) return emotionById("happy");
+          if (t.indexOf("ပျော်") >= 0 || low.indexOf("joy") >= 0) return emotionById("joyful");
+          if (t.indexOf("ကြောက်") >= 0 || low.indexOf("fear") >= 0) return emotionById("fearful");
+          if (t.indexOf("ပုံမှန်") >= 0 || low.indexOf("normal") >= 0) return emotionById("normal");
+          return null;
+        }
+        /* စာကြောင်းတစ်ကြောင်းကို { speaker, emotion, text } အဖြစ် ခွဲတယ်
+           ပုံစံ: နာမည် [emotion]: စာသား · နာမည်: စာသား · [emotion] စာသား · စာသားချည်း (narrator) */
+        function parseDialogueLine(line){
+          var t = line.trim();
+          if (!t) return null;
+          var speaker = null, emo = null, text = t;
+          var lead = t.match(/^\[([^\]]+)\]\s*(.+)$/);
+          if (lead){
+            var leadEmo = emotionFromTag(lead[1]);
+            if (leadEmo){ emo = leadEmo; text = lead[2].trim(); t = text; }
+          }
+          var m = t.match(/^([^:\[\]။?!]{1,40}?)\s*(?:\[([^\]]+)\])?\s*[:：]\s*(.+)$/);
+          if (m){
+            speaker = m[1].trim();
+            if (m[2]){ var tagEmo = emotionFromTag(m[2]); if (tagEmo) emo = tagEmo; }
+            text = m[3].trim();
+          }
+          if (!text) return null;
+          return { speaker: speaker, emotion: emo, text: text };
+        }
+        function voiceById(id){
+          for (var i = 0; i < allVoices.length; i++) if (allVoices[i].id === id) return allVoices[i];
+          return allVoices[0];
+        }
+        function buildCastMap(){
+          var map = {};
+          for (var i = 0; i < 4; i++){
+            var nameEl = $("castName" + i), voiceEl = $("castVoice" + i);
+            if (!nameEl || !voiceEl) continue;
+            var nm = nameEl.value.trim();
+            if (nm && !map[nm]) map[nm] = voiceById(voiceEl.value);
+          }
+          return map;
+        }
+
+        async function startDialogue(){
+          var raw = $("ttsText").value;
+          var parsed = [];
+          raw.split(/\n/).forEach(function(ln){
+            var p = parseDialogueLine(ln);
+            if (p) parsed.push(p);
+          });
+          if (!parsed.length){ toast("အရင် dialogue စာကြောင်းတွေ ရိုက်ထည့်ပါ (သို့) နမူနာ ထည့်ပါ"); $("ttsText").focus(); return; }
+          if (typeof WebAssembly === "undefined"){ toast("ဒီ browser မှာ WebAssembly မရပါ — Chrome နဲ့ စမ်းကြည့်ပါ"); return; }
+
+          var castMap = buildCastMap();
+          var defaultVoice = selectedVoice;
+
+          stopSpeaking();
+          speaking = true;
+          setSpeakBtn(true);
+          trackEl.classList.add("show"); barEl.style.width = "0%";
+          $("resultActions").classList.remove("show");
+          $("ttsAudio").classList.remove("show");
+          setStatus('<span class="dot"></span>Dialogue ပြင်ဆင်နေပါတယ်…', true);
+
+          var parts = [], audioSecs = 0, chunkCount = 0, doneLines = 0;
+          try {
+            var eng = await loadEngine();
+            var player = getPlayer(eng);
+            await player.unlock();
+            abortCtl = new AbortController();
+
+            for (var li = 0; li < parsed.length; li++){
+              if (!speaking) break;
+              var line = parsed[li];
+              var voice = (line.speaker && castMap[line.speaker]) || defaultVoice;
+              var emo = line.emotion || currentEmotion;
+              var speed = line.emotion ? emo.speed : currentSpeed();
+              var gain = emo.gain;
+
+              if (!synth || synthVoiceId !== voice.id){
+                selectedVoice = voice;
+                setStatus('<span class="dot"></span>အသံ ပြောင်းနေပါတယ် — <b>' + voice.name + '</b> (' + voice.en + ') · စာကြောင်း ' + (li + 1) + ' / ' + parsed.length, true);
+                await ensureModel();
+                if (!speaking) break;
+              }
+              var s = synth;
+              var who = line.speaker
+                ? '<b>' + escHtml(line.speaker) + '</b> · ' + voice.name + ' · ' + emo.name
+                : 'ပြောပြသူ · ' + voice.name + ' · ' + emo.name;
+              setStatus('<span class="dot"></span>ဖတ်နေပါတယ် — စာကြောင်း ' + (li + 1) + ' / ' + parsed.length + ' · ' + who, true);
+
+              var segs = splitSegments(insertEmotionPauses(applyFixes(line.text), emo.tag));
+              for (var si = 0; si < segs.length; si++){
+                if (!speaking) break;
+                var seg = segs[si];
+                if (seg.pause){
+                  var sil = new Float32Array(Math.round(SR * seg.pause));
+                  parts.push(sil);
+                  player.push(sil);
+                  continue;
+                }
+                var gen = s.synthesizeStream(seg.text, { chunking: "sentence", firstLimit: 22, signal: abortCtl.signal });
+                for (;;){
+                  var r = await gen.next();
+                  if (r.done || !speaking) break;
+                  var cs = resampleSpeed(r.value.samples, speed);
+                  var gc = cs.slice();
+                  applyGainInPlace(gc, gain);
+                  parts.push(gc);
+                  player.push(gc);
+                  chunkCount++;
+                  audioSecs += gc.length / SR;
+                }
+              }
+              doneLines++;
+              barEl.style.width = Math.round((doneLines / parsed.length) * 100) + "%";
+              if (li < parsed.length - 1 && speaking){
+                var gap = new Float32Array(Math.round(SR * 0.45));
+                parts.push(gap);
+                player.push(gap);
+              }
+            }
+            if (!speaking){ setStatus("ရပ်လိုက်ပါပြီ။", false); return; }
+            if (!chunkCount){ setStatus("ဖတ်စရာ စာ မတွေ့ပါ — dialogue စာကြောင်းတွေ စစ်ပြီး ပြန်စမ်းပါ။", false); return; }
+
+            /* WAV အစစ် — ဇာတ်ကောင်အသံအပြောင်း + emotion အကုန် ပါပြီးသား sample တွေကို ဆက်ပြီး ထုတ်တယ် */
+            var merged = trimSilence(mergeParts(parts));
+            peakNormalize(merged);
+            var wavBytes = eng.saga.encodeWav(merged, SR);
+            var blob = new Blob([wavBytes], { type: "audio/wav" });
+            if (wavUrl) URL.revokeObjectURL(wavUrl);
+            wavUrl = URL.createObjectURL(blob);
+            var audio = $("ttsAudio");
+            audio.src = wavUrl;
+            wavSpeed = currentSpeed();
+            audio.playbackRate = 1;
+            audio.classList.add("show");
+            var dl = $("downloadWavBtn");
+            dl.href = wavUrl;
+            dl.setAttribute("download", "myanmar-dialogue.wav");
+            $("resultActions").classList.add("show");
+            barEl.style.width = "100%";
+            setStatus('<span class="dot"></span>Dialogue ပြီးပါပြီ — စာကြောင်း ' + parsed.length + ' ကြောင်း · အသံ ' + (merged.length / SR).toFixed(1) + ' စက္ကန့်။ အောက်က player မှာ ပြန်နားထောင်နိုင်ပြီး WAV လည်း ဒေါင်းနိုင်ပါတယ်။', false);
+          } catch (err) {
+            var msg = String((err && err.message) || err);
+            if (speaking) setStatus("အမှားတစ်ခု ဖြစ်သွားပါတယ် — " + msg + " · အင်တာနက် ချိတ်ဆက်မှု စစ်ပြီး ပြန်စမ်းကြည့်ပါ။", false);
+          } finally {
+            selectedVoice = defaultVoice;
+            speaking = false;
+            setSpeakBtn(false);
+            statusEl.classList.remove("speaking");
+          }
+        }
+
+        var normalPlaceholder = $("ttsText").getAttribute("placeholder") || "";
+        var dialoguePlaceholder = "ဆော့ဝူ [စိတ်တိုး]: မင်းဘာလို့ ဒီလိုလုပ်ရတာလဲ!\nဆူအန် [ဝမ်းနည်း]: ငါ… ငါ မတတ်နိုင်ခဲ့ဘူး။\nတစ်ကြောင်းချင်း ရေးပါ — နာမည် မပါတဲ့ စာကြောင်းက ပြောပြသူ (narrator) အဖြစ် ဖတ်ပါမယ်။";
+        function setDialogueMode(on){
+          dialogueMode = on;
+          $("dialogueToggle").setAttribute("aria-pressed", on ? "true" : "false");
+          $("dialoguePanel").classList.toggle("hidden", !on);
+          $("dialogueSampleBtn").classList.toggle("hidden", !on);
+          $("dialogueState").textContent = on
+            ? "ဖွင့်ထားပါတယ် — စာကြောင်းတိုင်းကို ဇာတ်ကောင်အသံနဲ့ ဖတ်ပါမယ်"
+            : "ပိတ်ထားပါတယ် — ပုံမှန် TTS mode နဲ့ ဖတ်ပါမယ်";
+          $("ttsText").setAttribute("placeholder", on ? dialoguePlaceholder : normalPlaceholder);
+          $("ttsText").classList.toggle("dialogue-on", on);
+        }
+        $("dialogueToggle").addEventListener("click", function(){
+          if (speaking){ toast("ဖတ်နေတုန်းပါ — အရင် Stop နှိပ်ပါ"); return; }
+          setDialogueMode(!dialogueMode);
+          toast(dialogueMode ? "Dialogue mode ဖွင့်ထားပါတယ်" : "ပုံမှန် TTS mode ပြန်ဖြစ်ပါပြီ");
+        });
+        $("dialogueSampleBtn").addEventListener("click", function(){
+          $("castName0").value = "ဆော့ဝူ"; $("castVoice0").value = "shoon";
+          $("castName1").value = "ဆူအန်"; $("castVoice1").value = "thazin";
+          $("ttsText").value = "ဆော့ဝူ [စိတ်တိုး]: မင်းဘာလို့ ဒီလိုလုပ်ရတာလဲ!\nဆူအန် [ဝမ်းနည်း]: ငါ… ငါ မတတ်နိုင်ခဲ့ဘူး။\nဆော့ဝူ [ကြောက်]: နောက်မှာ… နောက်မှာ တစ်ခုခု ရှိတယ်။\nဆူအန်: ဖေဖေ… မသွားပါနဲ့။";
+          refreshCount();
+          toast("Dialogue နမူနာ ထည့်ပြီးပါပြီ — Play နှိပ်ပါ");
+        });
+        /* Dialogue mode ဖွင့်ထားရင် Play ခလုတ်ကို dialogue engine ဆီ လွှဲတယ်
+           (capture phase — မူရင်း speakBtn handler မတိုင်ခင် ရပ်ပြီး dialogue ပဲ run တယ်) */
+        $("downloadZone").addEventListener("click", function(e){
+          if (!dialogueMode) return;
+          var btn = $("speakBtn");
+          if (e.target !== btn && !btn.contains(e.target)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (speaking){ stopSpeaking(); setStatus("ရပ်လိုက်ပါပြီ။", false); return; }
+          startDialogue();
+        }, true);
         $("speedRange").addEventListener("input", function(){
           var a = $("ttsAudio");
-          if (a) a.playbackRate = currentSpeed();
+          if (a) a.playbackRate = currentSpeed() / wavSpeed;
         });
         refreshVoiceStates();
 
@@ -1170,7 +1573,7 @@
           ttsText.focus();
         });
         $("speedRange").addEventListener("input", function(){
-          $("speedVal").textContent = parseFloat(this.value).toFixed(1) + "x";
+          $("speedVal").textContent = fmtSpeed(parseFloat(this.value)) + "x";
         });
         function downloadTxt(filename, text){
           var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
