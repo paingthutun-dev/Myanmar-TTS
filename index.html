@@ -300,6 +300,24 @@
       }
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
+      /* ---------- tab pages (sidebar tabs) ---------- */
+      button.side-link{ font:inherit; background:none; border:0; cursor:pointer; text-align:left; width:100%; }
+      @media (max-width:880px){ button.side-link{ width:auto; } }
+      #pageStt #panelStt{ margin-top:0; padding-top:0; border-top:0; }
+      .dl-list{ display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+      .dl-row{
+        display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+        background:var(--surface3); border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+      }
+      .dl-info{ flex:1 1 190px; min-width:0; }
+      .dl-info b{ display:block; font-size:16px; line-height:1.5; }
+      .dl-info span{ display:block; color:var(--muted); font-size:13px; line-height:1.6; }
+      .dl-status{
+        font-size:13px; font-weight:700; border-radius:999px; padding:6px 13px; line-height:1.5;
+        background:var(--purple-soft); color:var(--purple-ink); white-space:nowrap;
+      }
+      .dl-status.ok{ background:#E7F6EC; color:var(--green); }
+
       /* ---------- responsive ---------- */
       @media (max-width:1180px){
         .controls{ grid-template-columns:1fr 1fr; row-gap:22px; }
@@ -352,22 +370,22 @@
         </div>
 
         <nav class="side-nav" aria-label="အဓိက မီနူး">
-          <a class="side-link active" href="#home">
+          <button type="button" class="side-link active" data-tab="home" aria-current="page">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
             TTS (Home)
-          </a>
-          <a class="side-link" href="#panelStt">
+          </button>
+          <button type="button" class="side-link" data-tab="stt">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
             STT · အသံ → စာ
-          </a>
-          <a class="side-link" href="#downloadZone">
+          </button>
+          <button type="button" class="side-link" data-tab="download">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
             အသံ ဒေါင်းလုပ်
-          </a>
-          <a class="side-link" href="#aboutCard">
+          </button>
+          <button type="button" class="side-link" data-tab="about">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
             အကြောင်း
-          </a>
+          </button>
         </nav>
 
         <div class="side-promo">
@@ -394,6 +412,8 @@
         </button>
       </div>
 
+      <!-- ================= TTS (Home) tab ================= -->
+      <div class="tab-page" id="pageHome">
       <!-- ================= Banner ================= -->
       <header class="banner" id="home">
         <div class="banner-text">
@@ -583,8 +603,10 @@
           </ul>
         </div>
       </section>
+      </div><!-- /pageHome -->
 
-      <!-- ================= STT ================= -->
+      <!-- ================= STT tab ================= -->
+      <div class="tab-page hidden" id="pageStt">
       <section id="panelStt" role="tabpanel" aria-labelledby="tabStt">
         <h1>မြန်မာလို ပြောရင် <span class="hl">စာ</span> ဖြစ်သွားမယ်</h1>
         <p class="lede">မိုက်နဲ့ ပြောပါ (သို့) အသံဖိုင် တင်ပါ → <strong>freococo မြန်မာ ASR မော်ဒယ် အစစ်</strong>က စာအဖြစ် ပြောင်းပေးမယ် → ပြီးရင် TXT ဒေါင်းလုပ်ယူပါ။</p>
@@ -664,7 +686,42 @@
           </ul>
         </div>
       </section>
+      </div><!-- /pageStt -->
 
+      <!-- ================= အသံ ဒေါင်းလုပ် tab ================= -->
+      <div class="tab-page hidden" id="pageDownload">
+        <h1>အသံ <span class="hl">ဒေါင်းလုပ်</span></h1>
+        <p class="lede">အသံ တစ်မျိုးစီ <strong>၁၈၁ MB</strong> ပါ — ပထမအကြိမ် သုံးတဲ့အခါ အင်တာနက်ကနေ ဒေါင်းပြီး Cache ထဲမှာ သိမ်းထားပါတယ်။ ဒေါင်းပြီးရင် နောက်ပိုင်း <strong>Offline</strong> ဖတ်လို့ရပါတယ်။ အသံကို ရွေးပြီး TTS tab မှာ <strong>Play</strong> နှိပ်လိုက်ရင် ဒေါင်းစ ပါမယ်။</p>
+        <div class="card">
+          <h2>အသံ ၄ မျိုး · Cache အခြေအနေ</h2>
+          <div class="dl-list">
+            <div class="dl-row">
+              <div class="dl-info"><b>ရွှန်း · Shoon</b><span>အမျိုးသမီး · တည်ငြိမ်</span></div>
+              <span class="dl-status" data-dl-status="0">စစ်နေပါတယ်…</span>
+              <button class="tool-btn" type="button" data-dl-use="0">ဒီအသံ သုံးမည်</button>
+            </div>
+            <div class="dl-row">
+              <div class="dl-info"><b>သဇင် · Thazin</b><span>အမျိုးသမီး · စူးရှ</span></div>
+              <span class="dl-status" data-dl-status="1">စစ်နေပါတယ်…</span>
+              <button class="tool-btn" type="button" data-dl-use="1">ဒီအသံ သုံးမည်</button>
+            </div>
+            <div class="dl-row">
+              <div class="dl-info"><b>ကိုဗညား · Ko Banyar</b><span>အမျိုးသား · နက်ရှိုင်း</span></div>
+              <span class="dl-status" data-dl-status="2">စစ်နေပါတယ်…</span>
+              <button class="tool-btn" type="button" data-dl-use="2">ဒီအသံ သုံးမည်</button>
+            </div>
+            <div class="dl-row">
+              <div class="dl-info"><b>ထက်မြက် · Htet Myat</b><span>အမျိုးသား · ရှင်းလင်း</span></div>
+              <span class="dl-status" data-dl-status="3">စစ်နေပါတယ်…</span>
+              <button class="tool-btn" type="button" data-dl-use="3">ဒီအသံ သုံးမည်</button>
+            </div>
+          </div>
+          <p class="model-note">Cache ထဲမှာ နောက်ဆုံးသုံး အသံ ၂ မျိုးအထိ သိမ်းထားပါတယ် — အသစ်တစ်မျိုး ထပ်ဒေါင်းရင် အဟောင်းဆုံး အသံ Cache ကနေ ပျက်သွားနိုင်ပါတယ်။ ဒေါင်းတဲ့အခါ Wi-Fi သုံးပါ။</p>
+        </div>
+      </div><!-- /pageDownload -->
+
+      <!-- ================= အကြောင်း tab ================= -->
+      <div class="tab-page hidden" id="pageAbout">
       <div class="card center-note">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="#7C3AED" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         Nara Mini v1 အသံအစစ် · SagaPyaw engine · အားလုံး သင့်စက်ထဲမှာပဲ အလုပ်လုပ်ပါတယ်။
@@ -683,6 +740,7 @@
         </ul>
         <p style="margin-top:12px;">မူရင်း စာမျက်နှာ — <a href="https://voice.nextchapterkonay.io/" target="_blank" rel="noopener">NC Voice (voice.nextchapterkonay.io)</a> · <strong>Next Chapter (Ko Nay)</strong></p>
       </div>
+      </div><!-- /pageAbout -->
 
         </div><!-- /main-inner -->
       </div><!-- /main -->
@@ -1434,6 +1492,73 @@
         if (typeof WebAssembly === "undefined"){
           $("speakBtn").disabled = true;
           $("speakBtn").textContent = "ဒီ browser မှာ အသံထုတ် မရပါ";
+        }
+      })();
+    </script>
+
+    <script>
+      /* ---------- sidebar tabs: နှိပ်တဲ့ tab ရဲ့ section ပဲ ပြတယ် ---------- */
+      (function(){
+        "use strict";
+        var pages = { home: "pageHome", stt: "pageStt", download: "pageDownload", about: "pageAbout" };
+        var links = document.querySelectorAll(".side-link[data-tab]");
+        function showTab(name){
+          if (!pages[name]) name = "home";
+          for (var k in pages){
+            document.getElementById(pages[k]).classList.toggle("hidden", k !== name);
+          }
+          for (var i = 0; i < links.length; i++){
+            var on = links[i].getAttribute("data-tab") === name;
+            links[i].classList.toggle("active", on);
+            if (on) links[i].setAttribute("aria-current", "page");
+            else links[i].removeAttribute("aria-current");
+          }
+          /* ရှိပြီးသား selectTab ကို ပြန်သုံးတယ် — tab ပြောင်းရင် ဖတ်နေတာ/နားထောင်နေတာ ရပ်တယ် */
+          if (name === "home"){ var t = document.getElementById("tabTts"); if (t) t.click(); }
+          if (name === "stt"){ var s = document.getElementById("tabStt"); if (s) s.click(); }
+          window.scrollTo(0, 0);
+        }
+        for (var j = 0; j < links.length; j++){
+          (function(link){
+            link.addEventListener("click", function(){ showTab(link.getAttribute("data-tab")); });
+          })(links[j]);
+        }
+        /* အရင် single-page hash link အဟောင်းတွေ (#panelStt စသည်) ကို tab အဖြစ် ပြောင်းဖွင့်တယ် */
+        var h = window.location.hash;
+        if (h === "#panelStt") showTab("stt");
+        else if (h === "#downloadZone") showTab("download");
+        else if (h === "#aboutCard") showTab("about");
+
+        /* ---------- အသံ ဒေါင်းလုပ် tab: အသံခလုတ်တွေရဲ့ cache အခြေအနေကို မှန်ပြတယ် ---------- */
+        var voiceBtns = document.querySelectorAll("#voiceGroups .voice");
+        function syncStatus(i){
+          var el = document.querySelector('[data-dl-status="' + i + '"]');
+          var btn = voiceBtns[i];
+          if (!el || !btn) return;
+          var dl = btn.querySelector(".dl");
+          var cached = dl && dl.textContent.indexOf("✓") === 0;
+          el.textContent = cached ? "✓ Cache ထဲမှာ ရှိပြီး · Offline ရ" : "⬇ မဒေါင်းရသေး · ၁၈၁ MB";
+          el.classList.toggle("ok", !!cached);
+        }
+        for (var v = 0; v < voiceBtns.length; v++){
+          (function(idx){
+            syncStatus(idx);
+            var dl = voiceBtns[idx].querySelector(".dl");
+            if (dl && typeof MutationObserver !== "undefined"){
+              new MutationObserver(function(){ syncStatus(idx); })
+                .observe(dl, { childList: true, characterData: true, subtree: true });
+            }
+          })(v);
+        }
+        var useBtns = document.querySelectorAll("[data-dl-use]");
+        for (var u = 0; u < useBtns.length; u++){
+          (function(btn){
+            btn.addEventListener("click", function(){
+              var idx = parseInt(btn.getAttribute("data-dl-use"), 10);
+              showTab("home");
+              if (voiceBtns[idx]) voiceBtns[idx].click();
+            });
+          })(useBtns[u]);
         }
       })();
     </script>
