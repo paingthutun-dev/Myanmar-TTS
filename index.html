@@ -216,6 +216,9 @@
         transition:opacity .25s, transform .25s; z-index:50; max-width:92vw; text-align:center; line-height:1.6;
       }
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+      .or-row{ display:flex; align-items:center; gap:12px; color:var(--muted2); font-size:13px; margin:18px 0 12px; }
+      .or-row::before, .or-row::after{ content:""; flex:1; border-top:1px solid var(--line); }
+      .mic-btn:disabled{ opacity:.55; cursor:wait; }
       .hidden{ display:none !important; }
       .center-note{ text-align:center; color:var(--muted); font-size:14px; }
       .center-note svg{ vertical-align:-3px; margin-right:4px; }
@@ -345,7 +348,7 @@
       <!-- ================= STT ================= -->
       <section id="panelStt" role="tabpanel" aria-labelledby="tabStt" class="hidden">
         <h1>မြန်မာလို ပြောရင် <span class="hl">စာ</span> ဖြစ်သွားမယ်</h1>
-        <p class="lede">မိုက်ခလုတ်နှိပ်ပြီး ပြောပါ → ခဏရပ်တိုင်း စာကြောင်းလိုက် ပေါ်လာမယ် → ပြီးရင် TXT ဒေါင်းလုပ်ယူပါ။</p>
+        <p class="lede">မိုက်နဲ့ ပြောပါ (သို့) အသံဖိုင် တင်ပါ → <strong>freococo မြန်မာ ASR မော်ဒယ် အစစ်</strong>က စာအဖြစ် ပြောင်းပေးမယ် → ပြီးရင် TXT ဒေါင်းလုပ်ယူပါ။</p>
         <div class="pills">
           <span class="pill"><b>✓</b>အခမဲ့</span>
           <span class="pill"><b>✓</b>ဖုန်းထဲမှာပဲ အလုပ်လုပ်</span>
@@ -357,15 +360,27 @@
         <div class="card">
           <div class="sec-head">
             <span class="step-num">၁</span>
-            <h2>ပြောပါ</h2>
-            <span class="sec-sub">မိုက်ခလုတ် နှိပ်ပြီး စပြောပါ</span>
+            <h2>ပြောပါ (သို့) အသံဖိုင် တင်ပါ</h2>
+            <span class="sec-sub">မိုက် (သို့) MP3 / WAV / M4A</span>
           </div>
           <div class="mic-zone">
             <button class="mic-btn" id="micBtn" type="button" aria-label="စပြောမည်">
               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
             </button>
-            <p class="mic-state" id="micState">စပြောဖို့ မိုက်ခလုတ်ကို နှိပ်ပါ</p>
+            <p class="mic-state" id="micState">စပြောဖို့ မိုက်ခလုတ်ကို နှိပ်ပါ (သို့) အောက်မှာ အသံဖိုင် တင်ပါ</p>
           </div>
+          <div class="or-row"><span>သို့မဟုတ်</span></div>
+          <div style="text-align:center;">
+            <label class="tool-btn" for="audioFileInput">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              အသံဖိုင် တင်မည် (MP3 / WAV / M4A)
+            </label>
+            <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.webm,.flac" class="hidden" />
+            <p class="hint hidden" id="audioFileName" style="text-align:center;"></p>
+          </div>
+          <div class="status" id="sttStatus" role="status"></div>
+          <div class="progress-track" id="sttTrack"><div class="progress-bar" id="sttBar"></div></div>
+          <p class="model-note">အသံမှစာပြောင်း မော်ဒယ်က <b>freococo Myanmar ASR အစစ်</b>ပါ — သင့်ဖုန်း/ကွန်ပျူတာထဲမှာပဲ run ပါတယ်။ ပထမအကြိမ် <b>၇၈ MB</b> ဒေါင်းရပါမယ် (Wi-Fi သုံးပါ)၊ ပြီးရင် Cache ထဲမှာ သိမ်းထားပြီး နောက်အကြိမ်တွေ Offline သုံးလို့ရပါတယ်။</p>
         </div>
 
         <!-- အဆင့် ၂ · စာသား -->
@@ -395,12 +410,14 @@
         <div class="card">
           <h2>သုံးနည်း</h2>
           <ol class="steps">
-            <li><strong>စပြောမည်</strong> ကိုနှိပ်ပြီး mic သုံးခွင့် <strong>Allow</strong> ပေးပါ။</li>
-            <li>ပုံမှန်အတိုင်း ပြောပါ။ စာကြောင်းတစ်ကြောင်းပြီးတိုင်း ခဏ (တစ်စက္ကန့်လောက်) ရပ်ပေးပါ — အဲဒီအချိန်မှာ စာ ပေါ်လာပါမယ်။</li>
-            <li>ပြီးရင် <strong>ရပ်မည်</strong> နှိပ်ပါ။ စာကို ပြင်ချင်ရင် ပြင်ပြီး <strong>TXT ဒေါင်းလုပ်</strong> (သို့) <strong>ကူးမည်</strong> နှိပ်ပါ။</li>
+            <li>ပထမအကြိမ် သုံးတဲ့အခါ ASR မော်ဒယ် <strong>၇၈ MB</strong> ဒေါင်းပါမယ် — Wi-Fi သုံးပါ။ ပြီးရင် Cache ထဲ သိမ်းထားပြီး <strong>Offline</strong> သုံးလို့ရပါတယ်။</li>
+            <li><strong>မိုက်</strong> — ခလုတ်နှိပ်ပြီး mic သုံးခွင့် <strong>Allow</strong> ပေးပါ၊ ပြောပါ၊ ပြီးရင် ခလုတ် ပြန်နှိပ်ပြီး ရပ်ပါ — စာ အလိုအလျောက် ပေါ်လာပါမယ်။</li>
+            <li><strong>အသံဖိုင်</strong> — MP3 / WAV / M4A ဖိုင် တင်ရင်လည်း စာ ပြောင်းပေးပါတယ်။ အသံရှည်ရင် တိတ်တဲ့နေရာတွေမှာ အပိုင်းခွဲပြီး အပိုင်းလိုက် ပြောင်းပေးပါတယ်။</li>
+            <li>စာကို ပြင်ချင်ရင် ပြင်ပြီး <strong>TXT ဒေါင်းလုပ်</strong> (သို့) <strong>ကူးမည်</strong> နှိပ်ပါ။</li>
           </ol>
           <ul>
             <li>တိတ်ဆိတ်တဲ့နေရာမှာ ဖုန်းကို ပါးစပ်နဲ့ နီးနီးထားပြောရင် ပိုမှန်ပါတယ်။ နောက်ခံ သီချင်း၊ ဆူညံသံ ရှိရင် မှားနိုင်ပါတယ်။</li>
+            <li>အသံကို ဘယ်ဆာဗာကိုမှ မပို့ပါ — မော်ဒယ် ဒေါင်းပြီးတာနဲ့ စာပြောင်းတာ အားလုံး သင့်စက်ထဲမှာပဲ ဖြစ်ပါတယ်။</li>
             <li>အခုအဆင့်မှာ မြန်မာစကားအတွက်ပဲ ဖြစ်ပါတယ်။ AI က မှားနိုင်လို့ အရေးကြီးစာတွေကို ပြန်စစ်ပေးပါ။</li>
           </ul>
         </div>
@@ -419,7 +436,7 @@
           <li><strong>SagaPyaw</strong> — မော်ဒယ်ကို browser ထဲမှာ run ပေးတဲ့ engine · ဖန်တီးသူ <strong>kowinhtike</strong> · <a href="https://github.com/kowinhtike/SagaPyaw" target="_blank" rel="noopener">github.com/kowinhtike/SagaPyaw</a> · Apache 2.0</li>
           <li><strong>Kokoro-82M</strong> — Nara Mini ရဲ့ အခြေခံ မော်ဒယ် · <strong>hexgrad</strong> · <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">huggingface.co/hexgrad/Kokoro-82M</a> · Apache 2.0</li>
           <li><strong>ONNX Runtime Web</strong> — browser ထဲမှာ AI run ပေးတဲ့ library · <strong>Microsoft</strong> · <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">github.com/microsoft/onnxruntime</a> · MIT</li>
-          <li><strong>Myanmar ASR</strong> — မြန်မာ အသံကို စာပြောင်းတဲ့ မော်ဒယ် · ဖန်တီးသူ <strong>freococo</strong> · <a href="https://huggingface.co/freococo/myanmar_asr" target="_blank" rel="noopener">huggingface.co/freococo/myanmar_asr</a> · Apache 2.0</li>
+          <li><strong>Myanmar ASR</strong> — မြန်မာ အသံကို စာပြောင်းတဲ့ မော်ဒယ် · မူရင်း ဖန်တီးသူ <strong>freococo</strong> · <a href="https://huggingface.co/freococo/myanmar_asr" target="_blank" rel="noopener">huggingface.co/freococo/myanmar_asr</a> · ONNX export — <strong>thura2</strong> · <a href="https://huggingface.co/thura2/freococo-myanmar-asr-onnx" target="_blank" rel="noopener">huggingface.co/thura2/freococo-myanmar-asr-onnx</a> · Apache 2.0</li>
           <li><strong>Rabbit Converter</strong> — Zawgyi ကို Unicode ပြောင်းပေးတဲ့ စနစ် · <strong>Rabbit-Converter</strong> · <a href="https://github.com/Rabbit-Converter/Rabbit" target="_blank" rel="noopener">github.com/Rabbit-Converter/Rabbit</a> · MIT</li>
         </ul>
         <p style="margin-top:12px;">မူရင်း စာမျက်နှာ — <a href="https://voice.nextchapterkonay.io/" target="_blank" rel="noopener">NC Voice (voice.nextchapterkonay.io)</a> · <strong>Next Chapter (Ko Nay)</strong></p>
@@ -880,64 +897,259 @@
           toast("အသံထွက် ပြင်ဆင်ချက် ထည့်ပြီးပါပြီ");
         });
 
-        /* ---------- STT ---------- */
+        /* ---------- STT (freococo Myanmar ASR အစစ် · ONNX) ---------- */
         var sttText = $("sttText");
         function refreshSttCount(){ $("sttCharCount").textContent = sttText.value.length.toLocaleString("en-US"); }
         sttText.addEventListener("input", refreshSttCount);
-        var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-        var recog = null, listening = false;
-        function stopListening(){
-          listening = false;
-          if (recog){ try { recog.stop(); } catch(e){} }
-          $("micBtn").classList.remove("rec");
-          $("micBtn").innerHTML = MIC_ICON;
-          if (Recognition) $("micState").textContent = "ရပ်လိုက်ပါပြီ — ပြန်စချင်ရင် မိုက်ခလုတ် နှိပ်ပါ";
+
+        var ASR_MODEL_URL = "https://huggingface.co/thura2/freococo-myanmar-asr-onnx/resolve/main/freococo.onnx";
+        var ASR_VOCAB_URL = "https://huggingface.co/thura2/freococo-myanmar-asr-onnx/resolve/main/vocab.json";
+        var ASR_MODEL_BYTES = 78115082;
+        var ASR_SR = 16000;
+
+        var sttStatusEl = $("sttStatus"), sttTrackEl = $("sttTrack"), sttBarEl = $("sttBar");
+        function setSttStatus(html){
+          if (html){ sttStatusEl.innerHTML = html; sttStatusEl.classList.add("show"); }
+          else { sttStatusEl.innerHTML = ""; sttStatusEl.classList.remove("show"); }
         }
-        $("micBtn").addEventListener("click", function(){
-          if (listening){ stopListening(); return; }
-          if (!Recognition){
-            $("micState").textContent = "ဒီ browser မှာ အသံဖမ်း စာပြောင်းစနစ် မရပါ — Chrome (Android/PC) နဲ့ စမ်းကြည့်ပါ။";
-            toast("Speech Recognition မရပါ");
+        function micStateDefault(){ $("micState").textContent = "စပြောဖို့ မိုက်ခလုတ်ကို နှိပ်ပါ (သို့) အောက်မှာ အသံဖိုင် တင်ပါ"; }
+
+        /* မော်ဒယ် + vocab ကို TTS လိုပဲ Cache API ထဲ သိမ်းတယ် — ပထမအကြိမ် ၇၈ MB ဒေါင်း၊ ပြီးရင် Offline */
+        var asrSession = null, asrId2Token = null, asrPromise = null;
+        function ensureAsr(){
+          if (asrSession) return Promise.resolve(asrSession);
+          if (asrPromise) return asrPromise;
+          var p = (async function(){
+            var eng = await loadEngine();
+            var cached = false;
+            try { cached = await eng.store.isCached([ASR_MODEL_URL, ASR_VOCAB_URL]); } catch(e){}
+            if (cached){
+              setSttStatus('<span class="dot"></span>ASR မော်ဒယ် ပြင်ဆင်နေပါတယ်…');
+            } else {
+              setSttStatus('<span class="dot"></span>ASR မော်ဒယ် ဒေါင်းနေတယ် — ပထမအကြိမ်ပါ (၇၈ MB) · Wi-Fi နဲ့ ဆက်ထားပါ');
+              eng.store.requestPersistence().catch(function(){});
+            }
+            var vocabBytes = await eng.store.loadFile(ASR_VOCAB_URL, { label: "vocab.json" });
+            var vocab = JSON.parse(new TextDecoder().decode(vocabBytes));
+            asrId2Token = [];
+            Object.keys(vocab).forEach(function(k){ asrId2Token[vocab[k]] = k; });
+            var modelBytes = await eng.store.loadFile(ASR_MODEL_URL, { label: "freococo.onnx", onProgress: function(f){
+              sttTrackEl.classList.add("show");
+              sttBarEl.style.width = Math.round(f * 100) + "%";
+              if (!cached){
+                setSttStatus('<span class="dot"></span>ASR မော်ဒယ် ဒေါင်းနေတယ် — ' + Math.round(f * 100) + '% · ' + (f * ASR_MODEL_BYTES / 1e6).toFixed(1) + ' / ' + (ASR_MODEL_BYTES / 1e6).toFixed(1) + ' MB');
+              }
+            }});
+            asrSession = await eng.ort.InferenceSession.create(modelBytes, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+            sttTrackEl.classList.remove("show");
+            return asrSession;
+          })();
+          asrPromise = p;
+          p.then(function(){ if (asrPromise === p) asrPromise = null; }, function(){ if (asrPromise === p) asrPromise = null; });
+          return p;
+        }
+
+        /* greedy CTC decode — ထပ်နေတဲ့ id ပေါင်း၊ blank (0) ဖြုတ်၊ vocab နဲ့ ပြန်ရှာ */
+        function ctcDecode(ids){
+          var toks = [], prev = -1;
+          for (var i = 0; i < ids.length; i++){
+            var id = Number(ids[i]);
+            if (id !== prev && id !== 0){
+              var t = asrId2Token[id];
+              if (t && t !== "<unk>") toks.push(t);
+            }
+            prev = id;
+          }
+          return toks.join(" ");
+        }
+
+        /* အသံရှည်ရင် တိတ်တဲ့နေရာမှာ ခွဲတယ် — အပိုင်းတစ်ခုစီ အများဆုံး စက္ကန့် ၂၀ */
+        function splitAtSilence(samples){
+          var MAX = ASR_SR * 20, MINCUT = ASR_SR * 4;
+          if (samples.length <= MAX) return [samples];
+          var frame = 320, nF = Math.floor(samples.length / frame), i, j, k;
+          var e = new Float32Array(nF), mx = 0;
+          for (i = 0; i < nF; i++){
+            var s = 0;
+            for (j = 0; j < frame; j++){ var v = samples[i * frame + j]; s += v * v; }
+            e[i] = Math.sqrt(s / frame);
+            if (e[i] > mx) mx = e[i];
+          }
+          var thr = Math.max(0.006, mx * 0.07);
+          var cuts = [0], last = 0, runStart = -1;
+          for (i = 0; i < nF; i++){
+            if (e[i] < thr){ if (runStart < 0) runStart = i; }
+            else if (runStart >= 0){
+              var mid = Math.floor((runStart + i) / 2) * frame;
+              if (mid - last >= MINCUT && samples.length - mid >= 8000){ cuts.push(mid); last = mid; }
+              runStart = -1;
+            }
+            if (i * frame - last >= MAX){
+              var from = Math.max(last + MINCUT, i * frame - ASR_SR * 5), bi = from, bv = Infinity;
+              for (k = from; k < i * frame; k += frame){
+                var ev = e[Math.floor(k / frame)];
+                if (ev < bv){ bv = ev; bi = k; }
+              }
+              if (bi > last){ cuts.push(bi); last = bi; }
+            }
+          }
+          cuts.push(samples.length);
+          var out = [];
+          for (i = 0; i < cuts.length - 1; i++){
+            var seg = samples.subarray(cuts[i], cuts[i + 1]);
+            if (seg.length >= 8000) out.push(seg);
+          }
+          return out.length ? out : [samples];
+        }
+
+        async function transcribeSamples(samples){
+          var eng = await loadEngine();
+          var session = await ensureAsr();
+          var chunks = splitAtSilence(samples);
+          var texts = [];
+          for (var ci = 0; ci < chunks.length; ci++){
+            if (chunks.length > 1){
+              sttTrackEl.classList.add("show");
+              sttBarEl.style.width = Math.round((ci / chunks.length) * 100) + "%";
+              setSttStatus('<span class="dot"></span>စာ ပြောင်းနေပါတယ် — အပိုင်း ' + (ci + 1) + ' / ' + chunks.length);
+            } else {
+              setSttStatus('<span class="dot"></span>စာ ပြောင်းနေပါတယ်…');
+            }
+            var feeds = {};
+            feeds[session.inputNames[0]] = new eng.ort.Tensor("float32", chunks[ci], [1, chunks[ci].length]);
+            var out = await session.run(feeds);
+            var text = ctcDecode(out[session.outputNames[0]].data);
+            if (text) texts.push(text);
+          }
+          sttTrackEl.classList.remove("show");
+          return texts.join(" ");
+        }
+
+        /* အသံဖိုင် / mic အသံကို decode လုပ်ပြီး 16 kHz mono float32 ပြောင်းတယ် */
+        function decodeTo16k(arrayBuffer){
+          var AC = window.AudioContext || window.webkitAudioContext;
+          var ctx = new AC();
+          return ctx.decodeAudioData(arrayBuffer).then(function(buf){
+            var len = Math.max(1, Math.round(buf.duration * ASR_SR));
+            var off = new OfflineAudioContext(1, len, ASR_SR);
+            var src = off.createBufferSource();
+            src.buffer = buf;
+            src.connect(off.destination);
+            src.start();
+            return off.startRendering();
+          }).then(function(rendered){
+            try { ctx.close(); } catch(e){}
+            return rendered.getChannelData(0).slice(0);
+          }, function(err){
+            try { ctx.close(); } catch(e){}
+            throw err;
+          });
+        }
+
+        var sttBusy = false;
+        async function transcribeAndAppend(samples){
+          if (sttBusy) return;
+          if (!samples || samples.length < 8000){
+            setSttStatus("အသံ တိုလွန်းပါတယ် — ၁ စက္ကန့်လောက် ရှည်အောင် ပြောပြီး ပြန်စမ်းပါ။");
             return;
           }
-          recog = new Recognition();
-          recog.lang = "my-MM";
-          recog.continuous = true;
-          recog.interimResults = true;
-          var baseText = sttText.value;
-          recog.onresult = function(ev){
-            var finalPart = "", interim = "";
-            for (var i = ev.resultIndex; i < ev.results.length; i++){
-              var r = ev.results[i];
-              if (r.isFinal) finalPart += r[0].transcript;
-              else interim += r[0].transcript;
-            }
-            if (finalPart){
-              baseText = (baseText ? baseText.replace(/\s+$/, "") + " " : "") + finalPart.trim();
-              sttText.value = baseText;
-            } else if (interim){
-              sttText.value = (baseText ? baseText + " " : "") + interim;
-            }
-            refreshSttCount();
-          };
-          recog.onerror = function(ev){
-            if (ev.error === "not-allowed") $("micState").textContent = "Mic သုံးခွင့် ပိတ်ထားပါတယ် — browser setting မှာ Allow ပေးပါ။";
-            else if (ev.error !== "aborted") $("micState").textContent = "အမှားတစ်ခု ဖြစ်သွားပါတယ် (" + ev.error + ") — ပြန်စမ်းကြည့်ပါ။";
-            listening = false;
-            $("micBtn").classList.remove("rec"); $("micBtn").innerHTML = MIC_ICON;
-          };
-          recog.onend = function(){
-            if (listening){ try { recog.start(); } catch(e){ listening = false; } }
-          };
+          sttBusy = true;
+          $("micBtn").disabled = true;
           try {
-            recog.start();
-            listening = true;
-            $("micBtn").classList.add("rec"); $("micBtn").innerHTML = STOP_ICON;
-            $("micState").textContent = "နားထောင်နေပါတယ်… မြန်မာလို ပြောပါ";
-          } catch(e){
-            $("micState").textContent = "မစတင်နိုင်ပါ — ခဏနေမှ ပြန်စမ်းပါ။";
+            var text = await transcribeSamples(samples);
+            if (text){
+              var cur = sttText.value.replace(/\s+$/, "");
+              sttText.value = (cur ? cur + " " : "") + text;
+              refreshSttCount();
+              setSttStatus('<span class="dot"></span>ပြီးပါပြီ — စာ ထည့်ပြီးပါပြီ။ အဆင့် ၂ မှာ စစ်ပြီး ပြင်နိုင်ပါတယ်။');
+            } else {
+              setSttStatus("စာ မမှတ်မိပါ — တိတ်ဆိတ်တဲ့နေရာမှာ ရှင်းရှင်းလင်းလင်း ပြောပြီး ပြန်စမ်းကြည့်ပါ။");
+            }
+          } catch (err) {
+            setSttStatus("အမှားတစ်ခု ဖြစ်သွားပါတယ် — " + String((err && err.message) || err) + " · အင်တာနက် စစ်ပြီး ပြန်စမ်းကြည့်ပါ။");
+          } finally {
+            sttBusy = false;
+            $("micBtn").disabled = false;
+            micStateDefault();
           }
+        }
+
+        /* ---------- mic (getUserMedia + MediaRecorder) ---------- */
+        var mediaRecorder = null, recChunks = [], recStream = null, recTimer = null, recStart = 0, recording = false, recCancelled = false;
+        function fmtTime(sec){ var m = Math.floor(sec / 60), s = sec % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+        function startRecording(){
+          if (sttBusy){ toast("စာ ပြောင်းနေတုန်းပါ — ခဏစောင့်ပါ"); return; }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined"){
+            $("micState").textContent = "ဒီ browser မှာ မိုက် အသံဖမ်းတာ မရပါ — Chrome (Android/PC) နဲ့ စမ်းကြည့်ပါ (သို့) အသံဖိုင် တင်ပါ။";
+            return;
+          }
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+            recStream = stream; recChunks = []; recCancelled = false;
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = function(ev){ if (ev.data && ev.data.size) recChunks.push(ev.data); };
+            mediaRecorder.onstop = onRecordingStop;
+            mediaRecorder.start(250);
+            recording = true;
+            recStart = Date.now();
+            $("micBtn").classList.add("rec"); $("micBtn").innerHTML = STOP_ICON;
+            $("micState").textContent = "အသံဖမ်းနေပါတယ်… 0:00 · ရပ်ပြီး စာပြောင်းဖို့ ခလုတ် ပြန်နှိပ်ပါ";
+            recTimer = setInterval(function(){
+              var el = Math.floor((Date.now() - recStart) / 1000);
+              $("micState").textContent = "အသံဖမ်းနေပါတယ်… " + fmtTime(el) + " · ရပ်ပြီး စာပြောင်းဖို့ ခလုတ် ပြန်နှိပ်ပါ";
+              if (el >= 300){ toast("၅ မိနစ် ပြည့်လို့ ရပ်လိုက်ပါပြီ"); stopRecording(); }
+            }, 500);
+          }).catch(function(){
+            $("micState").textContent = "Mic သုံးခွင့် မရပါ — browser setting မှာ Allow ပေးပါ (သို့) အသံဖိုင် တင်ပါ။";
+          });
+        }
+        function stopRecording(){
+          if (!recording) return;
+          recording = false;
+          if (recTimer){ clearInterval(recTimer); recTimer = null; }
+          $("micBtn").classList.remove("rec"); $("micBtn").innerHTML = MIC_ICON;
+          if (mediaRecorder && mediaRecorder.state !== "inactive"){
+            try { mediaRecorder.stop(); } catch(e){ onRecordingStop(); }
+          } else onRecordingStop();
+        }
+        function onRecordingStop(){
+          if (recStream){ recStream.getTracks().forEach(function(t){ t.stop(); }); recStream = null; }
+          if (recCancelled || !recChunks.length){ recChunks = []; return; }
+          var blob = new Blob(recChunks, { type: (recChunks[0] && recChunks[0].type) || "audio/webm" });
+          recChunks = [];
+          $("micState").textContent = "အသံ ပြင်ဆင်နေပါတယ်…";
+          blob.arrayBuffer().then(decodeTo16k).then(function(samples){
+            transcribeAndAppend(samples);
+          }).catch(function(){
+            setSttStatus("အသံ ဖတ်လို့ မရပါ — ပြန်စမ်းကြည့်ပါ (သို့) အသံဖိုင် တင်ကြည့်ပါ။");
+            micStateDefault();
+          });
+        }
+        function stopListening(){
+          if (recording){ recCancelled = true; stopRecording(); $("micState").textContent = "ရပ်လိုက်ပါပြီ"; }
+        }
+        $("micBtn").addEventListener("click", function(){
+          if (recording){ stopRecording(); return; }
+          startRecording();
         });
+
+        /* ---------- အသံဖိုင် တင်ရန် ---------- */
+        $("audioFileInput").addEventListener("change", function(e){
+          var f = e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!f) return;
+          if (sttBusy){ toast("စာ ပြောင်းနေတုန်းပါ — ခဏစောင့်ပါ"); return; }
+          var nameEl = $("audioFileName");
+          nameEl.textContent = "ဖိုင် — " + f.name;
+          nameEl.classList.remove("hidden");
+          $("micState").textContent = "အသံဖိုင် ပြင်ဆင်နေပါတယ်…";
+          f.arrayBuffer().then(decodeTo16k).then(function(samples){
+            transcribeAndAppend(samples);
+          }).catch(function(){
+            setSttStatus("ဒီဖိုင်ကို ဖတ်လို့ မရပါ — MP3 / WAV / M4A ဖိုင် နဲ့ ပြန်စမ်းကြည့်ပါ။");
+            micStateDefault();
+          });
+        });
+
         $("sttCopyBtn").addEventListener("click", function(){
           if (!sttText.value.trim()){ toast("ကူးစရာ စာ မရှိပါ"); return; }
           function done(){ toast("ကူးပြီးပါပြီ"); }
@@ -955,7 +1167,11 @@
         $("sttClearBtn").addEventListener("click", function(){
           stopListening();
           sttText.value = ""; refreshSttCount();
-          $("micState").textContent = "စပြောဖို့ မိုက်ခလုတ်ကို နှိပ်ပါ";
+          setSttStatus(null);
+          sttTrackEl.classList.remove("show");
+          var nameEl = $("audioFileName");
+          nameEl.textContent = ""; nameEl.classList.add("hidden");
+          micStateDefault();
         });
 
         refreshCount(); refreshSttCount();
