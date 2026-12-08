@@ -1067,7 +1067,7 @@
             ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
             var hw = navigator.hardwareConcurrency || 2;
             ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, hw) : 1;
-            ort.env.wasm.proxy = true;
+            ort.env.wasm.proxy = false; /* GitHub Pages has no COOP/COEP (not cross-origin isolated): proxy Worker transfer detaches the wasm/model ArrayBuffer on the 2nd session create -> "ArrayBuffer already detached" */
             engine = { ort: ort, saga: mods[1], store: mods[2], StreamPlayer: mods[3].StreamPlayer, player: null };
             return engine;
           }).catch(function(err){ enginePromise = null; throw err; });
